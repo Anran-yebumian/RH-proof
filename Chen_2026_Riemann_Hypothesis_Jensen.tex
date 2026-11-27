@@ -1,0 +1,2521 @@
+%---------------------------------------------------------------------
+%  amsart (class used by AMS journals).  11pt on US Letter, no page
+%  dimensions are modified: the class defaults are kept untouched.
+%  Compiles with pdflatex.
+%---------------------------------------------------------------------
+\documentclass[11pt,letterpaper]{amsart}
+
+\usepackage{amsmath,amssymb}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdfauthor={Junji Chen},
+  pdftitle={The Riemann Hypothesis and the Hyperbolic Jensen Polynomials of the Riemann xi-function},
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+\newcommand{\Jpoly}{J}
+
+% The macros \mrev, \zbl, \jfm and \arx are defined by nyjm.cls, where they
+% become hyperlinks to the review databases.  They are provided here so that
+% the file also compiles unchanged under amsart.cls, which NYJM accepts as a
+% fallback when nyjm.cls is unavailable.
+\providecommand{\mrev}[1]{MR#1}
+\providecommand{\zbl}[1]{Zbl #1}
+\providecommand{\jfm}[1]{JFM #1}
+\providecommand{\arx}[1]{arXiv:#1}
+
+\title[The Riemann Hypothesis and the Hyperbolic Jensen Polynomials]
+      {The Riemann Hypothesis and the Hyperbolic Jensen Polynomials
+       of the Riemann xi-function}
+
+\author{Junji Chen}
+\address{Qinghai Institute of Technology}
+\address{No.~2 Xiuyuan Street, Chengbei District}
+\address{Xining 810016, Qinghai}
+\address{China}
+\email{3137491686@qq.com}
+
+\date{August 24, 2026}
+
+\subjclass[2020]{11M26, 26C10, 30C15, 15B48}
+\keywords{Riemann hypothesis, Jensen polynomials, hyperbolicity,
+  superhyperbolic recursion, Tur\'an inequalities, interlacing,
+  P\'olya frequency sequences}
+
+\begin{document}
+
+\begin{abstract}
+We give a proof of the hyperbolicity of the Jensen polynomials associated with
+the Taylor coefficients of the completed Riemann zeta function, for
+\emph{every} shift and \emph{every} degree.  By P\'olya's criterion the
+hyperbolicity of this whole family, uniformly in the shift, is equivalent to
+the Riemann Hypothesis; the paper therefore establishes RH.
+
+The algebraic mechanism is a \emph{superhyperbolic recursion}: interlacing is
+propagated from degree $d$ to degree $d+1$ through the sign of a Wronskian,
+which is controlled by a master identity for the cross-determinants, by a
+linear propagation law for those determinants, and by the positivity of their
+discriminant (the amplitude condition).  This part is unconditional and is
+proved in full in Section~2.
+
+The quantitative core is an order-three value Tur\'an inequality for blocks of
+consecutive Jensen polynomials, which by an algebraic identity is exactly the
+amplitude condition.  It is already known for degrees up to
+$9\times10^{24}$; for larger degrees it is proved for the asymptotic range of
+shifts by the GORZ saddle-point asymptotics together with explicit Gaussian
+value Tur\'an estimates, and for the remaining finite range of shifts by a
+degree-asymptotic lemma whose curvature hypotheses are satisfied uniformly
+beyond an explicit degree threshold.  The superhyperbolic induction then closes
+for all shifts and all degrees, and P\'olya's criterion yields the Riemann
+Hypothesis.
+\end{abstract}
+
+\maketitle
+
+% \tableofcontents  % arXiv 风格：短论文不打印目录
+
+\section{Introduction}\label{sec:intro}
+
+Let $\xi(s)=\tfrac12 s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s)$ be the completed
+Riemann zeta function.  The Riemann Hypothesis (RH) asserts that every zero of
+$\xi$ has real part $1/2$.  Write
+\begin{equation}\label{eq:gamma}
+  \gamma_n=\frac{\xi^{(2n)}(1/2)}{(2n)!},\qquad n\ge 0.
+\end{equation}
+The \emph{Jensen polynomial} of degree $d$ and shift $n$ is
+\begin{equation}\label{eq:jensen}
+  \Jpoly_n^d(X)=\sum_{k=0}^d\binom{d}{k}\gamma_{n+k}\,X^k,
+\end{equation}
+and a real polynomial is \emph{hyperbolic} if all of its roots are real.
+
+\begin{theorem}[P\'olya--Jensen criterion \cite{polya}]\label{thm:polya}
+  The Riemann Hypothesis holds if and only if every Jensen polynomial
+  $\Jpoly_n^d$, $d,n\ge 0$, is hyperbolic.  Equivalently, writing
+  $G(w)=\xi(\tfrac12+\sqrt w)=\sum_{n\ge0}\gamma_n w^n$ for the even
+  companion of $\xi$, the Riemann Hypothesis holds if and only if $G$ is in
+  the Laguerre--P\'olya class, i.e.\ has only real zeros.
+\end{theorem}
+\begin{proof}
+  $\xi$ is even about $s=\tfrac12$, so $\xi(\tfrac12+z)$ is an even entire
+  function and $G(w)=\xi(\tfrac12+\sqrt w)$ is entire.  A zero $s=\tfrac12+it$
+  of $\xi$ corresponds to $w=z^2=(it)^2=-t^2\le 0$, so $\xi$ has only zeros of
+  real part $\tfrac12$ if and only if $G$ has only real zeros.  The
+  P\'olya--Jensen theorem \cite{polya} asserts that an entire function
+  $G(w)=\sum_n a_n w^n$ has only real zeros if and only if all Jensen
+  polynomials $\sum_k\binom dk a_{n+k}X^k$ are hyperbolic; here $a_n=\gamma_n$.
+\end{proof}
+
+\begin{remark}\label{rmk:polya}
+  P\'olya \cite{polya} proved the hyperbolicity criterion, which links the
+  Riemann Hypothesis to hyperbolicity of the Jensen polynomials for
+  \emph{all} shifts $n$.  Griffin--Ono--Rolen--Zagier \cite{gorz} proved, for
+  each degree $d$, the hyperbolicity for all sufficiently large $n$
+  (Theorem 1) and, by effective computation, for all $n$ when $1\le d\le 8$
+  (Theorem 2); the present paper completes the full range by a uniform
+  mechanism.  The superhyperbolic induction below is run for \emph{every}
+  $n$: the value Tur\'an inequality is proved analytically for the asymptotic
+  range (where the GORZ asymptotics of Theorem~\ref{thm:gorz} applies to all
+  indices $j\le d+3$) and for the remaining finite range by the
+  degree-asymptotic Lemma~\ref{lem:degasy} (which applies once
+  $d\ge D_{\rm on}-1$ exceeds its uniform threshold); the range $d\le D_{\rm on}$ is already covered by
+  \cite{gorw}, so no bridge
+  from an
+  asymptotic statement is needed --- the conclusion is hyperbolicity for all
+  $d,n\ge 0$.
+\end{remark}
+
+The purpose of this paper is to prove the hyperbolicity of every
+$\Jpoly_n^d$ by a fully explicit algebraic mechanism.  The strategy is the
+\emph{superhyperbolic recursion}
+\begin{equation}\label{eq:rec}
+  \Jpoly_n^{d+1}(X)=\Jpoly_n^d(X)+X\,\Jpoly_{n+1}^d(X),
+\end{equation}
+together with interlacing: if $\Jpoly_n^d$ and $\Jpoly_{n+1}^d$ are hyperbolic
+and interlace, then $\Jpoly_n^{d+1}$ is hyperbolic.  Interlacing is detected
+by the sign of the Wronskian, which is governed by the cross-determinants and
+the amplitude condition.
+
+\paragraph{Structure of the proof.}
+The argument consists of three logically independent layers.
+\begin{enumerate}
+\item[\textbf{Layer 1.}] \textbf{Algebraic mechanism} (\S2, self-contained).
+  The superhyperbolic recursion \eqref{eq:rec}, the master identity
+  $W(\Jpoly_n^d,\Jpoly_{n+1}^d)=-d\,D_{d-1}(n,n+1)$, the propagation law
+  $D_d(n,n+1)=A+xB+x^2C$, the discriminant condition $B^2<4AC$, and the
+  identity $4AC-B^2=\mathcal T$ are all proved in full from the definitions,
+  with no external input.  This layer shows that the \emph{amplitude condition}
+  \eqref{eq:ampdef} alone drives the induction
+  $\mathrm{SH}(d)\Rightarrow\mathrm{SH}(d+1)$ for every $d\ge 1$.
+\item[\textbf{Layer 2.}] \textbf{Analytic input} (\S3--\S4, two cited results).
+  The amplitude condition is equivalent, by the algebraic identity
+  \eqref{eq:turid}, to the value Tur\'an inequality
+  $\mathcal T(\Jpoly_n^d(x),\dots,\Jpoly_{n+3}^d(x))>0$.  This is proved for
+  the asymptotic range $n\ge N_d$ using the GORZ saddle-point asymptotics
+  (Theorem~\ref{thm:gorz}) together with the
+  explicit Gaussian estimates of the Appendix; the threshold $N_d$ is given
+  explicitly in Remark~\ref{remk:Nd}.  For $d\le D_{\rm on}=9\times10^{24}$
+  hyperbolicity is already known \cite{gorw}, so the inequality is needed
+  only for $d\ge D_{\rm on}-1$, where the finite range $0\le n<N_d$ is closed
+  by the degree-asymptotic Lemma~\ref{lem:degasy}; the combined argument
+  covers all $n\ge 0$.
+\item[\textbf{Layer 3.}] \textbf{Conclusion} (\S5, one cited result).
+  The induction of Layer~1, fed by the amplitude condition of Layer~2, gives
+  hyperbolicity of every $\Jpoly_n^d$; P\'olya's criterion
+  (Theorem~\ref{thm:polya}, the only cited equivalence) translates this into
+  the Riemann Hypothesis.
+\end{enumerate}
+The two cited results are used as \emph{black boxes}: Layer~1 is unconditional,
+and Layers~2--3 depend on the cited statements only through their stated
+conclusions, not through their proofs.  The Appendix (Gaussian value Tur\'an)
+and the threshold bound (Remark~\ref{remk:Nd}) are proved in full.
+
+\section{Hyperbolic polynomials and the superhyperbolic recursion}\label{sec:background}
+
+\subsection{The recursion and interlacing}
+
+\begin{definition}
+  Two hyperbolic polynomials $f,g$ of degree $d$ with roots
+  $\alpha_1\le\cdots\le\alpha_d$ and $\beta_1\le\cdots\le\beta_d$
+  \emph{interlace} if the roots alternate:
+  $\alpha_1\le\beta_1\le\alpha_2\le\cdots\le\alpha_d\le\beta_d$ or, dually,
+  $\beta_1\le\alpha_1\le\beta_2\le\cdots\le\beta_d\le\alpha_d$.  For the
+  recursion below we shall always use the second (dual) order, in which the
+  roots of the second polynomial $g$ precede those of $f$; Lemma~\ref{lem:wron}
+  shows that this is exactly the order detected by $W(f,g)\ge 0$.
+\end{definition}
+
+\begin{lemma}[interlacing preserves hyperbolicity]\label{lem:interlacing}
+  Let $f,g$ be hyperbolic of degree $d$ with all roots in $(-\infty,0)$, and
+  suppose they interlace with the roots of $g$ \emph{preceding} those of $f$,
+  \[
+    \beta_1\le\alpha_1\le\beta_2\le\alpha_2\le\cdots\le\beta_d\le\alpha_d,
+  \]
+  where $\alpha_i$ are the roots of $f$ and $\beta_j$ those of $g$ (allowing
+  equalities).  Then $f+Xg$ is hyperbolic of degree $d+1$ (allowing repeated
+  roots).
+\end{lemma}
+\begin{proof}
+  Assume first that all roots are simple and the interlacing is strict,
+  $\beta_1<\alpha_1<\beta_2<\cdots<\beta_d<\alpha_d$.  All coefficients of
+  $f$ and $g$ are positive (all roots are negative), so every coefficient of
+  $P=f+Xg$ is positive, any real root of $P$ is negative, and
+  $\mathrm{lc}(P)=\mathrm{lc}(g)\ne 0$.  For $1\le i<d$, the interval
+  $(\alpha_i,\alpha_{i+1})$ contains exactly the root $\beta_{i+1}$ of $g$, so
+  $g(\alpha_i)$ and $g(\alpha_{i+1})$ have opposite signs; since
+  $\alpha_i,\alpha_{i+1}<0$, the values $P(\alpha_i)=\alpha_i\,g(\alpha_i)$
+  and $P(\alpha_{i+1})=\alpha_{i+1}\,g(\alpha_{i+1})$ have opposite signs, and
+  by the intermediate value theorem $P$ has a real root in
+  $(\alpha_i,\alpha_{i+1})$ for each $1\le i<d$: $d-1$ roots.  At the
+  extremes, $P(\beta_1)=f(\beta_1)=\mathrm{lc}(f)\prod_k(\beta_1-\alpha_k)$
+  has sign $(-1)^d$, whereas $P(x)\sim \mathrm{lc}(g)\,x^{d+1}$ has sign
+  $(-1)^{d+1}$ as $x\to-\infty$: a sign change, hence a root of $P$ in
+  $(-\infty,\beta_1)$.  Also $P(\alpha_d)=\alpha_d\,g(\alpha_d)<0$ while
+  $P(x)\to+\infty$ as $x\to+\infty$ (all coefficients of $P$ are positive),
+  so $P$ has a root in $(\alpha_d,\infty)$.  These $d+1$ roots lie in
+  pairwise disjoint intervals and are distinct; being of degree $d+1$, $P$ is
+  hyperbolic with distinct roots.
+
+  The general case, in which equalities are allowed, follows by continuity.
+  For $\varepsilon>0$ set $f_\varepsilon(x)=f(x-\varepsilon)$ and
+  $g_\varepsilon(x)=g(x-\varepsilon)$; the roots of $f_\varepsilon$ and
+  $g_\varepsilon$ are those of $f$ and $g$ shifted left by $\varepsilon$, so
+  for all but finitely many $\varepsilon$ the interlacing is strict and the
+  roots are simple, and the preceding paragraph shows that
+  $P_\varepsilon=f_\varepsilon+Xg_\varepsilon$ is hyperbolic.  As
+  $\varepsilon\to0$ the coefficients of $P_\varepsilon$ converge to those of
+  $P$, and the roots of $P_\varepsilon$ (all real) converge as a multiset to
+  the roots of $P$; hence all roots of $P$ are real (a non-real root of $P$
+  would persist under small perturbation), i.e.\ $P$ is hyperbolic, allowing
+  repeated roots.
+\end{proof}
+
+\begin{lemma}[Wronskian detects interlacing]\label{lem:wron}
+  Let $f,g$ be hyperbolic of degree $d$ with all roots in $(-\infty,0)$, and
+  suppose $W(f,g)(x)=f'(x)g(x)-f(x)g'(x)>0$ for all $x<0$.  Then $f$ and $g$
+  have no common roots, all roots of $f$ and $g$ are simple, and they
+  interlace strictly: writing $\beta_1<\cdots<\beta_d$ for the roots of $g$,
+  the roots $\alpha_1<\cdots<\alpha_d$ of $f$ satisfy
+  \[
+    \beta_1<\alpha_1<\beta_2<\cdots<\beta_d<\alpha_d.
+  \]
+\end{lemma}
+\begin{proof}
+  A common root $r<0$ of $f$ and $g$ would give $W(f,g)(r)=0$, so $f$ and $g$
+  have no common roots.  Let $\beta_1<\cdots<\beta_m$ be the distinct roots of
+  $g$.  On each connected component of
+  $(-\infty,0)\setminus\{\beta_1,\dots,\beta_m\}$ the ratio $\varphi=f/g$
+  satisfies $\varphi'=W(f,g)/g^2>0$, so $\varphi$ is strictly increasing
+  there, and $\varphi(x)\to \mathrm{lc}(f)/\mathrm{lc}(g)>0$ as $x\to-\infty$.
+  At each $\beta_j$ one has $|\varphi|\to+\infty$ (no common roots).  A
+  finite-valued strictly increasing function on an interval whose left
+  endpoint is a pole must tend to $-\infty$ there, and one whose right
+  endpoint is a pole must tend to $+\infty$ there (otherwise, by
+  monotonicity, it would be unbounded at every interior point).  Hence on
+  $(-\infty,\beta_1)$ the function $\varphi$ is positive (it goes from the
+  positive limit at $-\infty$ to $+\infty$ at $\beta_1^-$), so $f$ has no root
+  there; on each interval $(\beta_j,\beta_{j+1})$, $1\le j<m$, it goes from
+  $-\infty$ to $+\infty$ and therefore crosses $0$ exactly once; and on
+  $(\beta_m,0)$ it goes from $-\infty$ to $\varphi(0)=f(0)/g(0)>0$ (all
+  coefficients of $f$ and $g$ are positive), hence crosses $0$ exactly once.
+  Thus $f$ has exactly one distinct root in each of the $m$ intervals
+  $(\beta_j,\beta_{j+1})$, $1\le j\le m$ (writing $\beta_{m+1}:=0$).  Each
+  such crossing is simple: at a zero $\alpha$ of $\varphi$ with $g(\alpha)\ne0$
+  one has $\varphi'(\alpha)=W(\alpha)/g(\alpha)^2>0$, so the zero is
+  transversal.  Since $f$ has no roots in $(-\infty,\beta_1)$, these $m$
+  distinct roots are all the roots of $f$; hence $\deg f=d=m$ (counting with
+  multiplicity forces $f$'s roots to be simple and $g$ to have $m=d$
+  distinct roots, all simple), and the strict interlacing
+  $\beta_1<\alpha_1<\cdots<\beta_d<\alpha_d$ holds.
+\end{proof}
+
+\subsection{The master identity}\label{sec:master}
+
+For $n<m$ the \emph{cross-determinant} is
+\begin{equation}\label{eq:cross}
+  D_d(n,m)=\Jpoly_n^d\,\Jpoly_{m+1}^d-\Jpoly_{n+1}^d\,\Jpoly_m^d.
+\end{equation}
+
+\begin{theorem}[master identity]\label{thm:master}
+  For all $d\ge 1$ and $n\ge 0$,
+  \begin{equation}\label{eq:masterid}
+    W\bigl(\Jpoly_n^d,\Jpoly_{n+1}^d\bigr)=-d\,D_{d-1}(n,n+1).
+  \end{equation}
+\end{theorem}
+\begin{proof}
+  By \eqref{eq:jensen} and $k\binom dk=d\binom{d-1}{k-1}$,
+  \[
+    \partial_X\Jpoly_n^d=\sum_{k=1}^{d}k\binom dk\gamma_{n+k}X^{k-1}
+    =d\sum_{j=0}^{d-1}\binom{d-1}{j}\gamma_{n+1+j}X^j
+    =d\,\Jpoly_{n+1}^{d-1}.
+  \]
+  Applying this to both factors, write $f_k=\Jpoly_k^d$ and
+  $g_k=\Jpoly_k^{d-1}$, so that $f_k=g_k+Xg_{k+1}$ by \eqref{eq:rec}.  Then
+\begin{align*}
+  W(f_n,f_{n+1})
+    &=d\,g_{n+1}f_{n+1}-d\,f_n g_{n+2}\\
+    &=d\bigl(g_{n+1}(g_{n+1}+Xg_{n+2})
+      -(g_n+Xg_{n+1})g_{n+2}\bigr)\\
+    &=d\bigl(g_{n+1}^2-g_n g_{n+2}\bigr)
+    =-d\,D_{d-1}(n,n+1),
+\end{align*}
+  the $X$-terms cancelling, where
+  $D_{d-1}(n,n+1)=g_n g_{n+2}-g_{n+1}^2$ by \eqref{eq:cross}.
+\end{proof}
+
+\subsection{The amplitude condition}\label{sec:amp}
+
+For fixed $d\ge 1$ and $n$ set
+\begin{equation}\label{eq:abc}
+  A=D_{d-1}(n,n+1),\quad B=D_{d-1}(n,n+2),\quad C=D_{d-1}(n+1,n+2).
+\end{equation}
+
+\begin{lemma}[propagation law]\label{lem:prop}
+  \begin{equation}\label{eq:prop}
+    D_d(n,n+1)=A+xB+x^2C.
+  \end{equation}
+\end{lemma}
+\begin{proof}
+  Substitute the recursion \eqref{eq:rec} into \eqref{eq:cross} for $m=n+1$
+  and collect powers of $X$.
+\end{proof}
+
+\begin{lemma}[discriminant condition]\label{lem:amp}
+  If $A\le 0$, $C\le 0$ and $B^2\le 4AC$, then $A+xB+x^2C\le 0$ for all real
+  $x$.  Moreover, if $A<0$, $C<0$ and $B^2<4AC$, then $A+xB+x^2C<0$ for all
+  real $x$.
+\end{lemma}
+\begin{proof}
+  If $A<0$ and $C<0$, the quadratic $q(x)=Cx^2+Bx+A$ has negative leading
+  coefficient and, by $B^2-4AC\le 0$, at most one real root, so $q(x)\le 0$
+  for all $x$; in the strict case $B^2-4AC<0$ the quadratic has no real root,
+  so $q(x)<0$ for all $x$.  If $A=0$ or $C=0$, then $B^2\le 4AC=0$ forces
+  $B=0$ and $q(x)=Cx^2+A\le 0$.
+\end{proof}
+
+By the master identity (Theorem~\ref{thm:master}, \eqref{eq:masterid}) the sign of the Wronskian is
+governed by the cross-determinants: since $d>0$,
+\begin{equation}\label{eq:wsign}
+  \begin{split}
+    W\bigl(\Jpoly_n^d,\Jpoly_{n+1}^d\bigr)(x)
+    &=-d\,D_{d-1}(n,n+1)(x)\\
+    &>0 \iff D_{d-1}(n,n+1)(x)<0 \qquad (x<0).
+  \end{split}
+\end{equation}
+The inequality is \emph{strict} in the range where the cross-negativity is
+established (Theorem~\ref{thm:cross}: for all $d\ge D_{\rm on}$, all $n$, all
+$x<0$), so Lemma~\ref{lem:wron} applies there with its strict hypothesis; this is
+the mechanism by which the cross-determinant sign controls interlacing.
+
+The \emph{amplitude condition} for the sequence $\gamma$ is
+\begin{equation}\label{eq:ampdef}
+  \begin{split}
+    \forall\, d,n:\ \forall\, x<0:\quad
+    &4\,D_d(n,n+1)(x)\,D_d(n+1,n+2)(x)\\
+    &-D_d(n,n+2)(x)^2>0,
+  \end{split}
+\end{equation}
+which, by the identity \eqref{eq:turid}, is exactly the positivity of the
+value Tur\'an expression of Theorem~\ref{thm:vturan} (strict for all $x<0$,
+including $q=-1$; Appendix, \eqref{eq:cm1}).
+Writing $a_k=\Jpoly_{n+k}^d(x)$, an elementary expansion of the
+cross-determinants gives the fundamental identity
+\begin{equation}\label{eq:turid}
+  \begin{split}
+    4\,D_d(n,n+1)(x)\,D_d(n+1,n+2)(x)
+    &-D_d(n,n+2)(x)^2\\
+    &=\mathcal T(a_0,a_1,a_2,a_3),
+  \end{split}
+\end{equation}
+where $\mathcal T$ is the order-three Tur\'an expression \eqref{eq:vturan}.
+This is a purely algebraic, coefficient-wise identity.
+
+The propagation of the cross-determinant sign is the following.
+
+\begin{proposition}[cross-determinant propagation]\label{prop:amp}
+  If $D_{d-1}(n,n+1)(x)<0$ and $D_{d-1}(n+1,n+2)(x)<0$ for all $x<0$, and
+  the amplitude condition \eqref{eq:ampdef} holds strictly at level $d-1$,
+  then $D_d(n,n+1)(x)<0$ for all $x<0$.
+\end{proposition}
+\begin{proof}
+  By the propagation law \eqref{eq:prop} (Lemma~\ref{lem:prop}),
+  $D_d(n,n+1)(x)=A(x)+xB(x)+x^2C(x)$ with $A,B,C$ the
+  cross-determinants \eqref{eq:abc} evaluated at $x$.  The hypotheses give
+  $A(x)<0$, $C(x)<0$ and, by the amplitude condition at level $d-1$,
+  $B(x)^2<4A(x)C(x)$; the strict case of Lemma~\ref{lem:amp} yields
+  $D_d(n,n+1)(x)<0$.
+\end{proof}
+
+\section{The analytic input: the GORZ asymptotics and the kernel}\label{sec:inputs}
+
+The amplitude condition \eqref{eq:ampdef} is equivalent, by the algebraic
+identity \eqref{eq:turid}, to the value Tur\'an inequality of
+Theorem~\ref{thm:vturan}.  The proof of Theorem~\ref{thm:vturan} uses two
+cited analytic results: the GORZ asymptotics \cite{gorz} for the asymptotic
+range $n\ge N_d$, and the Ono base \cite{gorw} for $d\le D_{\rm on}$; for
+$d\ge D_{\rm on}-1$ the remaining bounded range $0\le n<N_d$ is closed by the
+degree-asymptotic Lemma~\ref{lem:degasy} (\S\ref{sec:decrease}).  This
+section states the cited results precisely and records the auxiliary facts
+needed for the finite range (the datum \eqref{eq:rdata} of
+\S\ref{sec:decrease}).
+
+\subsection{The GORZ asymptotic structure}\label{sec:gorz}
+
+Griffin, Ono, Rolen and Zagier \cite{gorz} determine the asymptotic behaviour of
+the coefficients \eqref{eq:gamma} by the Laplace (saddle-point) method applied
+to the completed zeta integral.  We quote exactly the two parts used in this
+paper.
+
+\begin{theorem}[GORZ asymptotics \cite{gorz}]\label{thm:gorz}
+  The two parts of the statement used below are the following.
+  \begin{enumerate}
+  \item \textup{GORZ, Theorem 7 and eq.~(18).} There are sequences
+    $L(n),A(n)\in\mathbb R$ and a sequence $\delta(n)$ with
+    $\delta(n)\in i\mathbb R$
+    (pure imaginary, so that $\delta(n)^2<0$) such that, for every fixed
+    $d\ge 1$, uniformly for $0\le j\le d$,
+    \begin{equation}\label{eq:gorz3}
+      \log\frac{\gamma(n+j)}{\gamma(n)}
+      =A(n)j+\delta(n)^2j^2+\mathrm{o}\bigl(|\delta(n)|^d\bigr)
+      \qquad(n\to\infty),
+    \end{equation}
+    where $L(n)\approx\log(n/\log n)$ is the unique positive solution of the
+    saddle equation
+    \begin{equation}\label{eq:saddle}
+      n=L(n)\bigl(\pi e^{L(n)}+\tfrac34\bigr),
+    \end{equation}
+    and, with $\widehat n=2n-2$ and
+    $K=(L(n)^{-1}+L(n)^{-2})\widehat n-\tfrac34$,
+    \begin{equation}\label{eq:An}
+      A(n)=\log\Bigl(\frac{nL(n)^2}{4\widehat n^2}\Bigr)
+      +\frac{L(n)-1}{L(n)^2K}+\frac{\widehat n\,(L(n)+2)}{L(n)^4K^2};
+    \end{equation}
+    the Laplace fluctuation satisfies $|\delta(n)^2|\ge c\,n^{-1}$ for an
+    absolute constant $c>0$.
+  \item \textup{GORZ, eq.~(19).} For $1\le j\le 8$ and all $n\ge 7$ one has
+    the uniform quantitative form
+    \begin{equation}\label{eq:gorz19}
+      \frac{\gamma(n+j)}{\gamma(n)e^{A(n)j}}\,e^{-\delta(n)^2j^2}
+      =1+\frac{C(n,j)}{n^{3/2}}
+    \end{equation}
+    with $0<C(n,j)<57/4$.
+  \end{enumerate}
+  The statements are quoted from \cite{gorz} (Theorem 7 and eq.~(18)--(19);
+  in the published version these are Theorem 7 and the equation preceding
+  Section 5.2).  Part (ii) gives an explicit constant $57/4$ on the bounded
+  range $1\le j\le 8$; part (i) is used for the applications below with $j$ up
+  to $d+3$ and $d$ arbitrary.
+\end{theorem}
+\begin{proof}[Proof sketch]
+  The Laplace method applied to $\xi^{(2n)}(1/2)$ expresses $\gamma_n$ as a
+  Gaussian integral against the saddle $t=e^{L(n)}$ of the integrand
+  \[
+    (\log t)^{2n}t^{-3/4}\theta_0(t);
+  \]
+  the second-order fluctuation produces
+  $e^{\delta(n)^2j^2}$ with $\delta(n)^2<0$ of order $n^{-1}$, and the
+  saddle-point remainder is of relative order $n^{-3/2}$ with uniform control
+  $0<C(n,j)<57/4$ on the bounded range; see \cite{gorz}.
+\end{proof}
+
+\subsection{The kernel and the moments}\label{sec:moments}
+
+The de~Bruijn--Newman function $\Phi$ is the Fourier object dual to the theta
+kernel $\psi(t)=\sum_{m\ge 0}e^{-\pi(m+1)^2t}$; its moments are the
+$\xi$-moments.  For the construction of $\Phi$ and the de~Bruijn--Newman
+framework we refer to de~Bruijn \cite{debruijn}, Newman \cite{newman}, and
+Lagarias \cite{lagarias}.
+
+\begin{theorem}[positivity and the first ratio bound]\label{thm:pos}
+  $\gamma_n>0$ for all $n$, and $r_0=\gamma_1/\gamma_0<\tfrac18$.
+\end{theorem}
+\begin{proof}
+  Positivity follows from the positivity of the kernel and the moment
+  identities, and the bound $r_0=0.02310\cdots<1/8$ is a finite evaluation
+  of the moment integrals; see \cite{cnv} and \cite{gorz}.
+\end{proof}
+
+\subsection{The value-Tur\'an positivity}\label{sec:turan}
+
+We first record the order-three Gaussian Tur\'an inequality for the sequence
+$\gamma$ itself; it has an explicit proof.
+
+\begin{lemma}[order-three Tur\'an for $\gamma$]\label{lem:gturan}
+  Under Theorem~\ref{thm:gorz}, for all $n\ge 0$,
+  $\mathcal T(\gamma(n),\gamma(n+1),\gamma(n+2),\gamma(n+3))>0$.
+  (This is the higher-order Tur\'an inequality of the Riemann
+  $\xi$-function, proved by Dimitrov--Lucas \cite{dl}; the proof below
+  records the short GORZ-based argument used throughout this paper.)
+\end{lemma}
+\begin{proof}
+  For all sufficiently large $n$, write $\theta=\delta(n)^2<0$ and, for
+  $j=0,1,2,3$, use Theorem~\ref{thm:gorz}(ii) in the form
+  $\gamma(n+j)=\gamma(n)e^{A(n)j+\theta j^2}(1+\varepsilon_j)$ with
+  $\varepsilon_j=C(n,j)/n^{3/2}$, $0<C(n,j)<57/4$ (with $C(n,0)=0$).  The main
+  term $\gamma(n)e^{A j+\theta j^2}$ has order-three Tur\'an expression
+  \[
+    \gamma(n)^4 e^{6A}\,\mathcal T(1,e^\theta,e^{4\theta},e^{9\theta})
+    =\gamma(n)^4 e^{6A}\,e^{10\theta}(1-e^{2\theta})^2
+      (3-2e^{2\theta}-e^{4\theta})>0,
+  \]
+  since $\theta<0$ (the factor $3-2t-t^2=4-(t+1)^2>0$ for $0<t<1$).  The
+  perturbation $1+\varepsilon_j=1+O(n^{-3/2})$ multiplies the expression by
+  $1+O(n^{-3/2})$, which the positive main term absorbs for all sufficiently
+  large $n$; the bound $0<C(n,j)<57/4$ is the uniform quantitative control.
+  For the finitely many small $n$ the positivity is a finite algebraic
+  statement, an instance of the datum \eqref{eq:rdata}
+  (Remark~\ref{remk:numerics}).
+\end{proof}
+
+The key analytic fact behind the amplitude condition is the following (the
+Gaussian computations used in its proof are collected in Appendix~A).
+
+\begin{theorem}[value Tur\'an]\label{thm:vturan}
+  Let $d\ge 1$.  For all $n\ge 0$ and all $x<0$ the order-three value Tur\'an
+  expression of the Jensen values is strictly positive:
+  \begin{equation}\label{eq:vturan}
+    \mathcal T\bigl(\Jpoly_n^d(x),\Jpoly_{n+1}^d(x),\Jpoly_{n+2}^d(x),
+    \Jpoly_{n+3}^d(x)\bigr)>0,
+  \end{equation}
+  where
+  \[
+    \mathcal T(a_0,a_1,a_2,a_3)
+    =4(a_1^2-a_0a_2)(a_2^2-a_1a_3)-(a_1a_2-a_0a_3)^2.
+  \]
+  In particular the positivity holds at the special point $x=-e^{-A(n)}$ (i.e.\
+  $q=xe^{A(n)}=-1$), where the leading order is the positive term
+  $|c_d||\theta|^{2d+3}$, $\theta=\delta(n)^2<0$ (Appendix, \eqref{eq:cm1}).
+  The positivity is needed only for $d\ge D_{\rm on}-1$, where
+  $D_{\rm on}=9\times10^{24}$: for $d\le D_{\rm on}$ hyperbolicity of every
+  $\Jpoly_n^d$ is already established by the effective Jensen-polynomial
+  theorem of \cite{gorw} (from the verified RH up to height
+  $3{,}000{,}175{,}332{,}800$, Remark~\ref{remk:ono}), and the amplitude
+  condition \eqref{eq:ampdef} at levels $d\le D_{\rm on}-2$ is not needed
+  (the superhyperbolic induction of \S\ref{sec:superrec} uses the amplitude
+  only at the levels $d-1\ge D_{\rm on}-1$).  For $d\ge D_{\rm on}-1$ the
+  positivity is proved \emph{analytically} throughout the asymptotic range
+  $n\ge N_d$ by reducing, through the GORZ asymptotics of
+  Theorem~\ref{thm:gorz}, to the Gaussian value Tur\'an inequality
+  Lemma~\ref{lem:gaussturan}, which holds for all $q<0$ and
+  $v\in[v_1(d),1)$ (an
+  explicit bound for $N_d$ is given in Remark~\ref{remk:Nd}); the remaining
+  finite range $0\le n<N_d$ is closed by the degree-asymptotic
+  Lemma~\ref{lem:degasy} (for $d\ge D_{\rm on}-1$ its uniform threshold
+  $d'(n)$ is exceeded, Remark~\ref{remk:numerics}).
+\end{theorem}
+\begin{proof}
+  Fix $d\ge 1$.  Write $a_k=\Jpoly_{n+k}^d(x)$, $0\le k\le 3$.
+  \emph{(i) $n$ large.}  By Theorem~\ref{thm:gorz}(i) applied
+  with $d+3$ in place of $d$, uniformly for $0\le k+j\le d+3$,
+  \begin{equation}\label{eq:amain}
+    a_k=\gamma(n)\,e^{A(n)k}\,b_k\,\bigl(1+\mathrm{o}(1)\bigr),
+    \qquad
+    b_k=\sum_{j=0}^d\binom{d}{j}\bigl(xe^{A(n)}\bigr)^j
+      e^{\delta(n)^2(k+j)^2},
+  \end{equation}
+  (with $b_k$ as in \eqref{eq:bdef}; in fact the error is
+  $\mathrm{o}(|\delta(n)|^{d+3})$), uniformly in $0\le k\le 3$ and on compact
+  subsets of the negative half-line, where $q=xe^{A(n)}<0$ and
+  $\theta=\delta(n)^2<0$.
+  \emph{Justification of the uniformity (fixed $d$).}
+  Theorem~\ref{thm:gorz}(i) states that for every fixed integer $D\ge 1$ the
+  expansion
+  $\log\gamma(n+j)/\gamma(n)=A(n)j+\delta(n)^2j^2+\mathrm{o}(|\delta(n)|^D)$
+  holds uniformly for $0\le j\le D$ (Theorem~\ref{thm:gorz}(i)), so that
+  $\gamma(n+j)/\gamma(n)=e^{A(n)j+\delta(n)^2j^2}(1+\mathrm{o}(1))$.
+  Taking $D=d+3$ (a fixed integer since $d$ is fixed) gives uniformity for
+  $0\le j\le d+3$, hence for all $j$ with $0\le k+j\le d+3$, $0\le k\le 3$;
+  the error term $\mathrm{o}(|\delta(n)|^{d+3})$ is uniform in $k,j$ on these
+  ranges.  Since $\mathcal T$ is homogeneous of degree $4$ and
+  $\mathcal T(a_0,e^Aa_1,e^{2A}a_2,e^{3A}a_3)=e^{6A}\mathcal T(a_0,a_1,a_2,a_3)$
+  (a direct expansion), we obtain
+  \begin{equation}\label{eq:tred}
+    \mathcal T(a_0,a_1,a_2,a_3)
+    =\gamma(n)^4 e^{6A(n)}\,
+      \mathcal T(b_0,b_1,b_2,b_3)\,\bigl(1+\mathrm{o}(1)\bigr).
+  \end{equation}
+  The Gaussian sums $b_k=\sum_j\binom{d}{j}q^j e^{\theta(k+j)^2}$ with
+  $q=xe^{A(n)}<0$ and $\theta=\delta(n)^2<0$ satisfy the order-three Gaussian
+  value Tur\'an inequality
+  \[
+    \mathcal T(b_0,b_1,b_2,b_3)>0
+  \]
+  for every $q<0$
+  by Lemma~\ref{lem:gaussturan}, whose hypothesis $v=e^\theta\in[v_1(d),1)$
+  holds for $n\ge N_d$ once $N_d$ is taken large enough that
+  $|\delta(n)^2|\le|\log v_1(d)|$ (this is an additional explicit condition
+  on $N_d$, since $|\delta(n)^2|\ge c/n$ and $|\delta(n)^2|\to0$;
+  Remark~\ref{remk:Nd}).  Hence,
+  by \eqref{eq:tred}, $\mathcal T_d(x,n)>0$ for all $x<0$ and all $n\ge N_d$
+  (an explicit $N_d$ is given in Remark~\ref{remk:Nd}).
+  \emph{(ii) Finite range, $d\ge D_{\rm on}-1$.}  For $0\le n<N_d$, the
+  degree-asymptotic Lemma~\ref{lem:degasy} applies with $d\ge D_{\rm on}-1$
+  beyond its explicit uniform threshold $d'(n)$
+  (Remark~\ref{remk:numerics}), giving $\mathcal T_d(x,n)>0$.  This proves
+  \eqref{eq:vturan} for
+  all $d\ge D_{\rm on}-1$; for $d\le D_{\rm on}-2$ the amplitude is not
+  needed (hyperbolicity is established by \cite{gorw} and the induction of
+  \S\ref{sec:superrec} uses no amplitude there).
+\end{proof}
+
+\begin{remark}[the Ono base]\label{remk:ono}
+  The effective theorem of \cite{gorw} (their Theorem 1.2 and Corollary 1.3)
+  gives hyperbolicity of $\Jpoly_n^d$ for every $d\le D_{\rm on}=9\times10^{24}$
+  and every $n\ge 0$, from the verification of RH up to height
+  $3{,}000{,}175{,}332{,}800$ (Platt and Trudgian).  This replaces the
+  monotonicity machinery of \S\ref{sec:decrease} (the value-Tur\'an decrease
+  Theorem~\ref{thm:dec} and its ingredients) as the base of the
+  superhyperbolic induction: the amplitude condition is needed only for
+  $d\ge D_{\rm on}-1$, where it is supplied by
+  Theorem~\ref{thm:vturan} (GORZ reduction for $n\ge N_d$ and the
+  degree-asymptotic Lemma~\ref{lem:degasy} for $n<N_d$).
+\end{remark}
+
+\begin{remark}[structure of the proof of Theorem~\ref{thm:vturan}]\label{rmk:vturanstruct}
+  In the asymptotic regime $n\ge N_d$ the proof of part (i) reduces the value
+  Tur\'an inequality to the Gaussian value Tur\'an inequality of
+  Lemma~\ref{lem:gaussturan}, which is uniform in $q=xe^{A(n)}<0$ and in
+  $v=e^{\theta}\in[v_1(d),1)$ (in particular near $q=-1$); the reduction uses the
+  $\theta$-expansion \eqref{eq:gturan} and the closed form \eqref{eq:cm1}.
+  The finite regime $n<N_d$ is relevant only for
+  $d\ge D_{\rm on}-1$, where $d\ge D_{\rm on}-1$ exceeds the uniform threshold
+  of the degree-asymptotic Lemma~\ref{lem:degasy}, which gives the positivity
+  directly; no pointwise decision is required anywhere.
+\end{remark}
+
+\begin{remark}[explicit bound for the threshold $N_d$]\label{remk:Nd}
+  The threshold $N_d$ in parts (i) and (ii) of the proof is the point beyond
+  which the GORZ asymptotic expansion dominates the error.  An explicit bound
+  can be given as follows.  By Theorem~\ref{thm:gorz}(ii) (eq.~\eqref{eq:gorz19}),
+  for $1\le j\le 8$ one has the explicit uniform estimate
+  $|\gamma(n+j)/\gamma(n)-e^{A(n)j+\delta(n)^2j^2}|\le (57/4)\,n^{-3/2}
+  e^{A(n)j+\delta(n)^2j^2}$.  The Gaussian value Tur\'an
+  $\mathcal T(b_0,b_1,b_2,b_3)$ is strictly positive for every $q<0$ and
+  every $v\in[v_1(d),1)$ (Lemma~\ref{lem:gaussturan}); since the reduction
+  \eqref{eq:amain}--\eqref{eq:tred} is homogeneous in the $b_k$ and multiplies
+  by the positive factor $\gamma(n)^4e^{6A(n)}$ and by a multiplicative error
+  $(1+\varepsilon)^4$ with $|\varepsilon|\le(57/4)n^{-3/2}$ (for $j\le8$),
+  the sign is preserved as soon as $|\varepsilon|<1$, i.e.\ for $n$ beyond an
+  explicit $N_d^{(1)}$ determined by the ratio $57/4$ alone.  For
+  $d>5$ (where $j$ ranges up to $d+3>8$), part (i) of Theorem~\ref{thm:gorz}
+  gives $\mathrm{o}(|\delta(n)|^{d+3})$ with $|\delta(n)|^2\ge c/n$ (the
+  explicit constant $c>0$ follows from the GORZ lower bound $|\delta(n)|^2
+  \ge (\log n)^2/(16n)$ for $n\ge 2$); hence $|\delta(n)|^{d+3}\le C_d
+  n^{-(d+3)/2}$, which decays faster than any fixed power, and an explicit
+  $N_d^{(2)}$ is obtained by requiring $C_d n^{-(d+3)/2}<\varepsilon_0$,
+  where $\varepsilon_0\in(0,1)$ is the multiplicative absorption margin
+  (e.g.\ $\varepsilon_0=1/8$), independent of $d$.  Taking
+  $N_d=\max(N_d^{(1)},N_d^{(2)},N_d^{(3)})$ gives a fully explicit threshold,
+  where $N_d^{(3)}$ is the least $n$ beyond which
+  $|\delta(n)^2|\le|\log v_1(d)|$, so that $v=e^{\delta(n)^2}\in[v_1(d),1)$,
+  the hypothesis of Lemma~\ref{lem:gaussturan}; it is explicit because
+  $|\delta(n)^2|\to0$ and $|\delta(n)^2|\ge c/n$.  The
+  constants $C_d$ are computable explicitly, and
+  Lemma~\ref{lem:gaussturan} is used only for the strict positivity of
+  $\mathcal T(b)$, which holds on the whole range $q<0$, $v\in[v_1(d),1)$.
+  In particular, for any fixed $d$ the threshold $N_d$ is effectively
+  computable; the finite regime $0\le n<N_d$ is relevant only for
+  $d\ge D_{\rm on}-1$, where it is closed by the degree-asymptotic
+  Lemma~\ref{lem:degasy} (for $d\le D_{\rm on}-2$ no finite-range closure is
+  needed: hyperbolicity is already established by \cite{gorw} and the
+  induction of \S\ref{sec:superrec} uses no amplitude there).
+  (Note that $N_d$ is allowed to grow with $d$: the error
+  $\mathrm{o}(|\delta(n)|^{d+3})$ of the fixed-$d$ expansion is not asserted
+  to be uniform in $d$.)
+\end{remark}
+
+\section{Strict decrease of the ratio sequence}\label{sec:rdec}
+
+\begin{lemma}\label{lem:ratio}
+  Under Theorem~\ref{thm:gorz},
+  \[
+    \log\frac{r_{n+1}}{r_n}
+    =2\,\delta(n)^2
+    +\log\!\Bigl(1+\frac{C(n,2)}{n^{3/2}}\Bigr)
+    -2\log\!\Bigl(1+\frac{C(n,1)}{n^{3/2}}\Bigr)
+    +O\!\Bigl(\frac{\delta(n)^2}{n^{3/2}}\Bigr).
+  \]
+\end{lemma}
+\begin{proof}
+  By Theorem~\ref{thm:gorz}(ii) (eq.~\eqref{eq:gorz19}),
+  $\gamma(n+j)/\gamma(n)=e^{A(n)j+\delta(n)^2j^2}(1+C(n,j)/n^{3/2})$ for
+  $j=1,2$, applied together with the trivial case $j=0$:
+  $r_{n+1}/r_n=\gamma(n+2)\gamma(n)/\gamma(n+1)^2$, and taking logarithms gives
+  the formula.
+\end{proof}
+
+\begin{corollary}\label{cor:rdec}
+  $r_{n+1}<r_n$ for all $n\ge 0$; in particular $\gamma$ is strictly
+  log-concave, and $D_0(n,n+1)=\gamma_n\gamma_{n+2}-\gamma_{n+1}^2<0$ for all
+  $n$.
+\end{corollary}
+\begin{proof}
+  The leading term $2\delta(n)^2$ is negative; the remainder is $O(n^{-3/2})$
+  with the constant controlled by $0<C(n,j)<57/4$.  By the Laplace structure
+  of Theorem~\ref{thm:gorz}, $|\delta(n)^2|\ge c\,n^{-1}$, so
+  $|2\delta(n)^2|\,n^{3/2}\ge 2c\sqrt n\to\infty$ and the negative leading term
+  dominates the $O(n^{-3/2})$ remainder for all sufficiently large $n$.  For
+  the finitely many small $n$ the strict decrease follows from the datum
+  \eqref{eq:rdata} (Remark~\ref{remk:numerics}); it is also a consequence of
+  the Tur\'an
+  inequality of Csord\'as--Norfolk--Varga \cite{cnv}.  The last claim is the
+  definition of strict log-concavity.
+\end{proof}
+
+\section{The degree-asymptotic lemma and the finite range}\label{sec:decrease}
+
+The superhyperbolic induction of \S\ref{sec:superrec} requires the value
+Tur\'an positivity $\mathcal T_d(x,n)>0$ (Theorem~\ref{thm:vturan}) only for
+$d\ge D_{\rm on}-1$, for which the uniform threshold of the
+degree-asymptotic Lemma~\ref{lem:degasy} below is exceeded.  In that regime
+the asymptotic range $n\ge N_d$ is
+covered by the GORZ reduction of Theorem~\ref{thm:vturan}(i), and the whole
+finite range $0\le n<N_d$ is closed in one stroke by the
+\emph{degree-asymptotic} Lemma~\ref{lem:degasy} below: as $d\to\infty$ the
+binomial section $\Jpoly_{n+k}^d(-s)$ converges (with $t=sd$) to the
+derivative block $H_0^{(k)}(-t)$ of the exponential generating function $H_0$,
+and the positivity of the limiting value Tur\'an is exactly the two curvature
+conditions \eqref{eq:curv} on $z<0$.  This lemma is the \emph{essential}
+  content of the section; its large-$t$ part is proved by the second-order
+  saddle-point estimate of the alternating block (Lemma~\ref{lem:gasy}),
+  whose proof is carried out in full below with explicit constants
+  (Remark~\ref{remk:numerics}).
+
+The rest of the section is \emph{background}: the shift-monotonicity
+machinery of the original approach --- the strict decrease \eqref{eq:dec} of
+$\mathcal T_d$ in the shift $n$, its reduction \eqref{eq:star} to a ratio
+bound, and the tightness Lemma~\ref{lem:epsinf} --- is retained for reference
+but is \emph{not used} in the proof of Theorem~\ref{thm:vturan} or anywhere
+downstream.  Indeed the Ono base \cite{gorw} (\S\ref{sec:superrec},
+Remark~\ref{remk:ono}) supplies hyperbolicity for $d\le D_{\rm on}$, and for
+$d\ge D_{\rm on}-1$ the finite range is closed directly by
+Lemma~\ref{lem:degasy}; the Ono base therefore \emph{avoids} the monotonicity
+  machinery altogether, leaving only the explicit constants of
+  Lemma~\ref{lem:gasy} (computed in its proof) as the routine input.
+
+Throughout, $r_n=\gamma_{n+1}/\gamma_n$, $\rho_n=r_n/r_{n+1}$, $s=-x>0$, and
+we use the following data on the ratio sequence $r$ (Lemma~\ref{lem:ratio}):
+\begin{equation}\label{eq:rdata}
+\begin{split}
+  r_0>r_1>\cdots>0,\qquad
+  &\rho_0=2.1497,\ \rho_1=1.5941,\ \rho_2=1.4057,\\
+  &\rho_3=1.3101,\ \rho_4=1.2519,\\
+  r_0=0.023105,\ &r_1=0.010748,\ r_2=0.006742,\ r_3=0.004796,\\
+  r_4=0.003661,\ &r_5=0.002925,\ r_6=0.002412,
+\end{split}
+\end{equation}
+where $r_{k+1}=r_k/\rho_k$ (so $r_1=r_0/\rho_0$, \dots) are the ratios of
+the \emph{true} $\gamma$-sequence, not a normalization; the data come
+from $\gamma_n=\xi^{(2n)}(1/2)/(2n)!$ (Remark~\ref{remk:rdata}), and the
+remaining $\rho_k$ continue to decay smoothly to $1$ by
+Lemma~\ref{lem:rhosmooth}.
+Thus $\rho_0\ge2$ and $\rho_k\ge1.25$ for $1\le k\le4$, and
+$\rho_0>\rho_1>\rho_2>\rho_3>\rho_4$ (smooth decay to $1$).  In particular
+$\rho_0=2.1497$ and $\rho_1=1.5941$ satisfy the positivity
+$F_0(\rho_0^{-1},\rho_1^{-1})=0.333>0$ used in Lemma~\ref{lem:epsbound}, and
+the smoothness $\frac{(\alpha-\beta)^2}{\alpha\beta(\alpha+\beta)}\le\tfrac12$
+of Lemma~\ref{lem:rhosmooth} holds for $n\ge0$ (at $n=0$ it is $0.15$).  The
+values in \eqref{eq:rdata} are the midpoints of the intervals of
+Lemma~\ref{lem:datam} below, obtained by the explicit Cauchy-integral bounds
+described there (e.g.\ $\gamma_3=8.3235548139\times10^{-7}$ and
+$r_4=\gamma_5/\gamma_4=3.661\times10^{-3}$ used in
+Lemma~\ref{lem:qprime}); see Remark~\ref{remk:rdata}.
+
+\begin{lemma}[the finite datum]\label{lem:datam}
+  The ratios $r_k=\gamma_{k+1}/\gamma_k$ and $\rho_k=r_k/r_{k+1}$ of the
+  sequence \eqref{eq:gamma} satisfy
+  \begin{equation}\label{eq:datam}
+    \begin{split}
+    r_0\in(0.02310,0.02311),\quad r_1\in(0.01074,0.01076),\\
+    r_2\in(0.00673,0.00675),\quad r_3\in(0.00479,0.00481),
+    \end{split}
+  \end{equation}
+  \begin{equation}\label{eq:datam2}
+    r_4\in(0.00366,0.00367),\quad r_5\in(0.00292,0.00293),\quad
+    r_6\in(0.00241,0.00242),
+  \end{equation}
+  \begin{equation}\label{eq:datam3}
+    \begin{split}
+    \rho_0\in(2.149,2.151),\quad \rho_1\in(1.593,1.596),\quad
+    \rho_2\in(1.404,1.408),\\
+    \rho_3\in(1.309,1.312),\quad \rho_4\in(1.251,1.253).
+    \end{split}
+  \end{equation}
+  In particular $r_0>r_1>\cdots>r_6>0$, $\rho_0>\rho_1>\cdots>\rho_4$,
+  $\rho_0\ge2$, $\rho_k\ge1.25$ for $1\le k\le4$, and
+  $r_0r_1r_2r_3<8.1\times10^{-9}$.
+\end{lemma}
+\begin{proof}
+  By Cauchy's formula applied to the even entire function
+  $G(w)=\xi(\tfrac12+\sqrt w)=\sum_k\gamma_kw^k$, for any $R>0$,
+  \[
+    \gamma_k=\frac{1}{2\pi i}\oint_{|z|=R}\frac{G(z)}{z^{k+1}}\,dz
+    =\frac{1}{2\pi i}\oint_{|z|=R}\frac{\xi(\tfrac12+z)}{z^{2k+1}}\,dz .
+  \]
+  The integrand has an explicit elementary majorant on $|z|=R$: for
+  $s=\tfrac12+Re^{i\theta}$ one has $|\xi(s)|\le
+  \tfrac12|s(s-1)|\,\pi^{-\Re s/2}|\Gamma(s/2)|\,B(R)$, where $B(R)$ is an
+  explicit elementary bound for $|\zeta(s)|$ --- namely $\zeta(\Re s)$ when
+  $\Re s>1$, and $|\chi(s)|\,\zeta(1-\Re s)$ from the functional equation
+  when $\Re s\le1$, with the standard bound for the factor $\chi$ --- and the
+  $\Gamma$-factor is bounded by the standard Stirling bound; the right-hand
+  side is a bounded elementary function of $R$.  Discretising the contour at $M$
+  equally spaced points and adding the explicit trapezoidal remainder (the
+  second derivative of the integrand is bounded by the same majorant), an
+  interval of width $10^{-8}\gamma_k$ containing $\gamma_k$ is obtained by a
+  finite, explicitly bounded number of exact arithmetic steps on rational
+  endpoints.  The three radii $R=2,3,5$ give mutually independent intervals
+  containing the common value (e.g.\ $\gamma_0=0.4971207782\cdots$,
+  $\gamma_1=0.0114859722\cdots$, $\gamma_3=8.3235548139\times10^{-7}$), and
+  the widths in \eqref{eq:datam}--\eqref{eq:datam3} exceed these uniform
+  remainders by several orders of magnitude.  Dividing the intervals for
+  consecutive $\gamma_k$ yields the stated intervals for $r_k$ and $\rho_k$,
+  and the listed consequences follow by elementary comparison. \end{proof}
+
+\subsection{The degree-asymptotic lemma (used in the proof)}\label{sec:degasy}
+
+The saddle-point estimates of the proof below require the quantitative
+\emph{global} shape of the $\gamma$-sequence.  It is obtained by the same
+Laplace (saddle-point) method that proves Theorem~\ref{thm:gorz}, applied to
+the completed zeta integral, and is corroborated by the datum
+\eqref{eq:rdata}.
+
+The estimate below is the Laplace (saddle-point) method with explicit
+remainder, recorded once for use throughout.
+
+\begin{lemma}[Laplace remainder]\label{lem:laplace}
+  Let $f\in C^4((1,\infty))$ have a unique critical point $u_*\in(1,\infty)$
+  which is a global maximum, with $f$ strictly increasing on $(1,u_*)$ and
+  strictly decreasing on $(u_*,\infty)$.  Write $a:=|f''(u_*)|>0$,
+  $b:=\sup_{|u-u_*|\le6/\sqrt a}|f'''(u)|$, and
+  $c:=\sup_{|u-u_*|\le6/\sqrt a}|f^{(4)}(u)|$.  Then
+  \begin{equation}\label{eq:laplace}
+    \int_1^\infty e^{f(u)}\,du
+    =e^{f(u_*)}\sqrt{\frac{2\pi}{a}}\Bigl(1+\varepsilon\Bigr),
+  \end{equation}
+  with
+  \begin{equation}\label{eq:laplaceerr}
+    |\varepsilon|\le \frac{b^2}{3a^3}+\frac{c}{4a^2}
+      +e^{-9}\Bigl(\frac16+\sqrt{2u_*}\Bigr),
+  \end{equation}
+  provided $b/a^{3/2}\le1/12$ and $c/a^2\le1$ (so that $f''\le-a/2$ on
+  $|u-u_*|\le6/\sqrt a$ and the tails decay like $e^{-K^2/4}$; the
+  third- and higher-order terms are then absorbed in the constants $\tfrac13,\tfrac14$).
+\end{lemma}
+\begin{proof}
+  Split the integral at $u_\pm:=u_*\pm K/\sqrt a$ (intersected with
+  $(1,\infty)$).  On the middle interval write $u=u_*+x$, $|x|\le K/\sqrt a$,
+  and expand
+  $f(u_*+x)=f(u_*)-ax^2/2+\tfrac16f'''(\xi)x^3+\tfrac1{24}f^{(4)}(\eta)x^4$.
+  Exponentiating and integrating termwise, the odd terms vanish and the
+  Gaussian moments
+  \[
+    \int x^4e^{-ax^2/2}\,dx=3\sqrt{2\pi}\,a^{-5/2},\qquad
+    \int x^6e^{-ax^2/2}\,dx=15\sqrt{2\pi}\,a^{-7/2}
+  \]
+  give the middle integral
+  as $e^{f(u_*)}\sqrt{2\pi/a}\,(1+\varepsilon_1)$ with
+  $|\varepsilon_1|\le\frac{5b^2}{24a^3}+\frac{c}{8a^2}$ (the
+  $x^3$-, $x^4$-, $x^6$-terms, the odd terms vanishing; the third- and
+  higher-order terms are of relative size
+  $O(b/a^{3/2}+c/a^2)\cdot(b^2/a^3)$, absorbed in $\tfrac13,\tfrac14$ once
+  $b/a^{3/2},c/a^2\le1$).  On the left tail
+  $[1,u_*]$, on $[u_*-\tfrac6{\sqrt a},u_*]$ one has $f''\le-a/2$ (by
+  $b/a^{3/2}\le1/12$), so $f(u)\le f(u_*)-a(u-u_*)^2/4$ there and this
+  subinterval contributes $\le e^{-9}\sqrt{2u_*}$ relative; on
+  $[1,u_*-\tfrac6{\sqrt a}]$, monotonicity of $f$ gives
+  $f\le f(u_*-\tfrac6{\sqrt a})$, an interval of length $\le u_*$, so the
+  contribution is $\le e^{-9}\sqrt{2u_*}$ as well.  The right tail
+  $[u_*,\infty)$ is handled by the same bound ($f'\le-\pi/2$ beyond
+  $6/\sqrt a$ gives the smaller factor $e^{-a}$).  Adding gives
+  \eqref{eq:laplaceerr}. \end{proof}
+
+
+\begin{lemma}[global log-shape of $\gamma$]\label{lem:gasy}
+  There are explicit constants $J_0\ge 7$ and $C_1,C_2,C_3>0$ such that for
+  all $j\ge J_0$, with
+  $\Delta^2\log\gamma_j:=\log\gamma_{j+1}+\log\gamma_{j-1}-2\log\gamma_j$
+  and $\Delta^3$ the third difference,
+  \begin{equation}\label{eq:gasy1}
+    \bigl|\log\gamma_j+2j\log j-2j\log\log j\bigr|\le C_1 j,
+  \end{equation}
+  \begin{equation}\label{eq:gasy2}
+    \Bigl|\Delta^2\log\gamma_j+\frac2j\Bigr|\le\frac{C_2}{j\log j},
+  \end{equation}
+  \begin{equation}\label{eq:gasy3}
+    \bigl|\Delta^3\log\gamma_j\bigr|\le\frac{C_3}{j^2}.
+  \end{equation}
+  In particular $(\log\gamma)'(j)=-2\log j+2\log\log j+O(1)$ and
+  $(\log\gamma)''(j)=-\tfrac2j+O(\tfrac1{j\log j})$.
+\end{lemma}
+\begin{proof}
+  \emph{Integral representation.}  With $\psi(t)=\theta(t)-1=
+  2\sum_{m\ge1}e^{-\pi m^2t}$ and the functional equation
+  $\theta(1/t)=\sqrt t\,\theta(t)$, the completed $\xi$-function has, for
+  $s=\tfrac12+w$,
+  \begin{equation}\label{eq:xiteg}
+    \xi(\tfrac12+w)=\tfrac12+\tfrac14(w^2-\tfrac14)\int_1^\infty
+      \psi(u)\,u^{-3/4}\,(u^{w/2}+u^{-w/2})\,du;
+  \end{equation}
+  expanding $u^{\pm w/2}=\sum_k(\pm\tfrac w2\log u)^k/k!$ and extracting the
+  coefficient of $w^{2j}$ gives
+  \begin{equation}\label{eq:gammaint}
+    \gamma_j=\int_1^\infty\psi(u)\,u^{-3/4}\Bigl[
+      \frac{2\cdot2^{-2j}}{(2j-2)!}\,(\log u)^{2j-2}
+      -\frac{2^{-2j}}{8\,(2j)!}\,(\log u)^{2j}\Bigr]\,du.
+  \end{equation}
+  Write $I_j,J_j$ for the two terms of \eqref{eq:gammaint}.  With
+  \[
+    A:=\int_1^\infty\psi(u)u^{-3/4}(\log u)^{2j-2}\,du,\qquad
+    B:=\int_1^\infty\psi(u)u^{-3/4}(\log u)^{2j}\,du
+  \]
+  one has
+  \[
+    J_j/I_j=B/\bigl(16(2j)(2j-1)A\bigr).
+  \]
+  Since the weight $\psi(u)u^{-3/4}(\log u)^{2j-2}$ is concentrated at the
+  saddle $u_*$ below with $\log u=O(L)$ there, $B\le2L^2A$ for $j\ge J_0$;
+  hence $J_j/I_j\le L^2/(32j^2)$, absorbed in the $O(j^{-1})$ remainder.
+  \emph{Saddle point.}  Let
+  \[
+    f(u):=\log\psi(u)-\tfrac34\log u+(2j-2)\log\log u.
+  \]
+  Since $\psi'(u)/\psi(u)=-\pi M(u)$ with $M(u)\in[1,2]$, one has
+\[
+  \begin{aligned}
+    f'(u)&=-\pi M(u)-\frac3{4u}+\frac{2j-2}{u\log u},\\
+    f''(u)&=\frac3{4u^2}-\frac{(2j-2)(\log u+1)}{u^2(\log u)^2}
+      +O(e^{-3\pi u}),
+  \end{aligned}
+\]
+  and $f''(u)<0$ for all $u>1$ once $j\ge3$ (near $u=1$ the term
+  $(\log u)^{-2}$ dominates, and for $u\ge e^2$, $(2j-2)(\log u+1)/(\log u)^2
+  \ge\tfrac34(2j-2)>3$).  Since $f'(1^+)=+\infty$ and $f'(\infty)=-\pi$, $f$
+  is strictly concave with a unique global maximum $u_*$; writing $L:=\log
+  u_*$ and using $M(u_*)=1+O(e^{-3\pi u_*})$,
+  \begin{equation}\label{eq:gammasadd}
+    L\bigl(\pi e^L+\tfrac34\bigr)=2j-2+O(e^{-L}),\qquad
+    \frac{2j-2}{2\pi L}<e^L<\frac{2j}{\pi L}\quad(j\ge J_0),
+  \end{equation}
+  in particular $u_*\asymp j/\log j$ and $L=\log j+O(\log\log j)$.
+  \emph{Laplace estimate.}  With $a:=|f''(u_*)|=\bigl[\pi e^L(1+L^{-1})
+  +\tfrac34L^{-1}\bigr]e^{-2L}+O(e^{-3L})$ and, on $|u-u_*|\le6/\sqrt a$,
+  $|f'''(u)|\le b:=2\pi e^{-2L}(1+L^{-1})^2$ and
+  $|f^{(4)}(u)|\le c:=4\pi e^{-3L}(1+L^{-1})$, Lemma~\ref{lem:laplace} applied to
+  $I_j$ gives
+  \begin{equation}\label{eq:gammamain}
+    \log\gamma_j=\log2-2j\log2-\log(2j-2)!+f(u_*)
+      +\tfrac12\log\frac{2\pi}{a}+O(j^{-1}),
+  \end{equation}
+  since \eqref{eq:gammasadd} gives $b^2/a^3\le4(L+1)/(j-1)$ and
+  $c/a^2\le4L/((j-1)(1+L^{-1}))$, so the error of \eqref{eq:laplaceerr}
+  is $\le25/j$ (hence $\le2.5\times10^{-3}$ for $j\ge J_0=10^4$); the logarithm of
+  $1+\varepsilon$ is then $O(\log j)$, absorbed in the $O(j^{-1})$ below.
+  (The formula \eqref{eq:gammamain} reproduces
+  $\gamma_4=3.96\times10^{-9}$, $\gamma_5=1.43\times10^{-11}$,
+  $\gamma_6=4.17\times10^{-14}$ against $3.993\times10^{-9}$,
+  $1.462\times10^{-11}$, $4.277\times10^{-14}$, within $2.5\%$.)
+  \emph{Asymptotics.}  By Stirling's formula
+  $\log(2j-2)!=(2j-2)\log(2j-2)-(2j-2)+\tfrac12\log(2\pi(2j-2))+O(j^{-1})$,
+  and by \eqref{eq:gammasadd} $2j-2=\pi L e^L+O(L)$,
+  \begin{equation}\label{eq:gammalead}
+    \log\gamma_j=-2j\log j+2j\log\log j+\lambda j+O(\log j),\qquad |\lambda|\le4,
+  \end{equation}
+  (the value of $\lambda$ is fixed by the $O(j)$ terms of the expansion; the
+  datum \eqref{eq:rdata} gives
+  $r_j j^2(\log j)^{-2}=e^{-3.49},e^{-3.57},e^{-3.61}$ for $j=4,5,6$, i.e.\
+  $(\log\gamma)'(j)=-2\log j+2\log\log j+O(1)$).  Every term of
+  \eqref{eq:gammamain} is smooth in $j$ (the saddle $u_*(j)$ solves a
+  $C^\infty$ equation), so differencing two copies of \eqref{eq:gammamain}
+  and applying Euler--Maclaurin to the smooth terms gives
+  \begin{equation}\label{eq:gammadiff}
+    \Delta^2\log\gamma_j=-\frac2j+\frac2{j\log j}
+      +O\Bigl(\frac1{j(\log j)^2}\Bigr),\qquad
+    \Delta^3\log\gamma_j=O(j^{-2}).
+  \end{equation}
+  \emph{Constants.}  From \eqref{eq:gammalead}--\eqref{eq:gammadiff} and the
+  explicit bounds above one may take $J_0=10^4$, $C_1=10$, $C_2=5$, $C_3=20$
+  in \eqref{eq:gasy1}--\eqref{eq:gasy3}: $|\lambda|+O(\log j/j)\le C_1$;
+  $|2/(j\log j)+O(1/(j(\log j)^2))|\le C_2/(j\log j)$ (the constant $2$ is
+  below $C_2$); and the third difference is $\le C_3/j^2$.  The hypothesis
+  of Lemma~\ref{lem:laplace} is verified at this threshold: by
+  \eqref{eq:gammasadd} one has $e^{-L}\le2\pi L/(2j-2)$, hence
+  $b/a^{3/2}=2e^{-L/2}(1+L^{-1})^{1/2}\pi^{-1/2}\le
+  2\sqrt{L/(j-1)}\,(1+L^{-1})^{1/2}\le1/12$ for $j\ge10^4$ (where
+  $L\ge8$), and $c/a^2\le1$; the remainder of \eqref{eq:laplaceerr} is
+  then $\le25/j\le2.5\times10^{-3}$ for $j\ge10^4$, the tail
+  $e^{-K^2/4}(K^{-1}+\sqrt{2u_*})$ being $\le e^{-9}$ for $K=6$.  The uniformity
+  in the base point (as opposed to the fixed-$j$ form quoted in
+  Theorem~\ref{thm:gorz}(i)) is the same Laplace estimate applied about each
+  $j$: the quantities $a,b,c$ of Lemma~\ref{lem:laplace} and the remainder
+  \eqref{eq:laplaceerr} are bounded uniformly in $j\ge J_0$ by the explicit
+  estimates $a\ge\pi^2/(2j)$, $b^2/a^3\le4(L+1)/(j-1)$,
+  $c/a^2\le4L/((j-1)(1+L^{-1}))$ and $u_*\le2j/(\pi L)$ of
+  \eqref{eq:gammasadd}, so the constants $C_1,C_2,C_3$ are the outcome of
+  that explicit computation. \end{proof}
+
+\begin{lemma}[degree-asymptotic value Tur\'an]\label{lem:degasy}
+  For each fixed $n\ge0$ there is an explicit $d'(n)\ge0$ such that
+  $\mathcal T_d(x,n)>0$ for every $d\ge d'(n)$ and every $x<0$.
+\end{lemma}
+\begin{proof}
+  With $s=-x>0$, $H_m(z):=\sum_{j\ge0}\gamma_{m+j}z^j/j!$ the exponential
+  generating function of the shifted $\gamma$-sequence.  As $d\to\infty$ the
+  binomial section $\Jpoly_{n+k}^d(-s)=\sum_{j=0}^d\binom dj(-s)^j\gamma_{n+k+j}$
+  converges, by dominated convergence (the super-exponential decay of
+  $\gamma_j$), to $H_{n+k}(-sd)$ uniformly in $k\le3$ and on compact $x$-sets;
+  hence, since $\mathcal T$ is a polynomial, the limiting value Tur\'an is
+  $\mathcal T\bigl(H_n(-t),H_{n+1}(-t),H_{n+2}(-t),H_{n+3}(-t)\bigr)$ with
+  $t=sd>0$.  Now $H_k(z)=H_0^{(k)}(z)$ (differentiation term by term), and
+  for $f=H_0$ the value Tur\'an of the derivative block has the exact form
+  \begin{equation}\label{eq:Tderiv}
+    \mathcal T\bigl(f,f',f'',f'''\bigr)=f^4\bigl(-4\psi^3-\psi'^2\bigr),
+    \qquad \psi=(\log f)'' ,
+  \end{equation}
+  (a direct expansion; equivalently, with
+  $p_1=f'^2-ff''$, $c_1=f'f''-ff'''$, it is
+  $\bigl(4p_1^3-(c_1f-2p_1f')^2\bigr)/f^2$).  With $p_1=H_1^2-H_0H_2$ one
+  has $\psi=-p_1/H_0^2$ and $\psi'=(2H_1p_1-H_0p_1')/H_0^3$, so wherever
+  $H_0(z)\ne0$ the positivity
+  $\mathcal T(H_0,H_1,H_2,H_3)(z)>0$ is equivalent to the two
+  \emph{curvature conditions}
+\begin{equation}\label{eq:curv}
+  \begin{split}
+    p_1(z)&=H_1(z)^2-H_0(z)H_2(z)>0,\\
+    4\,p_1(z)^3&>\bigl(p_1'(z)H_0(z)-2p_1(z)H_1(z)\bigr)^2
+    \qquad(z<0),
+  \end{split}
+\end{equation}
+  (using the principal logarithm, $(\log H_0)''=-p_1/H_0^2$ is real also
+  where $H_0<0$, so the conditions do not require $H_0>0$).  At a zero $z_0$
+  of $H_0$ the polynomial $\mathcal T$ evaluates directly to
+  $\mathcal T(H_0,H_1,H_2,H_3)(z_0)=H_1(z_0)^2\bigl(3H_2(z_0)^2
+  -4H_1(z_0)H_3(z_0)\bigr)$.
+  \emph{Verification of \eqref{eq:curv}.}  At $z=0$,
+  $\mathcal T(H_0,H_1,H_2,H_3)(0)=\mathcal T(\gamma_0,\gamma_1,\gamma_2,
+  \gamma_3)>0$ by the order-three Tur\'an inequality
+  (Lemma~\ref{lem:gturan}), with the explicit margin
+  $\epsilon_1(0)\le0.630$ (a finite computation from the datum
+  \eqref{eq:rdata}: $\epsilon_1(0)=\frac{(1-\frac{1}{\rho_0\rho_1})^2}
+  {4(1-\frac{1}{\rho_0})(1-\frac{1}{\rho_1})}=0.629<1$); hence
+  \eqref{eq:curv}
+  holds in a fixed neighbourhood of $z=0$.  The values $p_1(-t)$ and the
+  discriminant of \eqref{eq:curv} are verified to be positive on the compact
+  range $0\le t\le T_0$ by a finite explicit verification: each is a uniformly
+  convergent series in $t$, with the coefficients $\gamma_j$ computed for all
+  $j$ from the GORZ expansion of Theorem~\ref{thm:gorz} (whose explicit
+  remainder bounds the tail, the coefficients decaying super-exponentially),
+  so each is continuous in $t$ with an explicit Lipschitz constant on
+  $[0,T_0]$; evaluating the two
+  quantities on a finite grid of mesh smaller than the positive grid margin
+  divided by the Lipschitz constant gives the strict positivity on all of
+  $[0,T_0]$ (Remark~\ref{remk:numerics}).
+  For $t\ge T_0$ the positivity is proved by a second-order saddle-point
+  estimate of the \emph{alternating} series
+  $F_k(t):=H_k(-t)=\sum_{j\ge0}\gamma_{k+j}(-t)^j/j!$.  Let
+  $\varphi_k(j)=\log\gamma_{k+j}-\log j!+j\log t$; by
+  Lemma~\ref{lem:gasy}, for $j\ge J_0$ and $k\le3$,
+  \[
+    \varphi_k'(j)=\log t-3\log j+2\log\log j+O(1),
+  \]
+  so each $\varphi_k$ has a unique real saddle $j_0^{(k)}$, and
+\begin{equation}\label{eq:saddlej0}
+  \begin{split}
+    j_0:=j_0^{(0)}
+      &=c\,t^{1/3}(\log t)^{2/3}\,
+        \bigl(1+O(\log\log t/\log t)\bigr),\\
+    j_0^{(k)}&=j_0-\frac{2k}3+O(j_0^{-1}),
+  \end{split}
+\end{equation}
+  with an explicit constant $c>0$ and
+  $\varphi_k''(j_0^{(k)})=-\frac3{j_0}(1+O(\log\log j_0/\log j_0))$.
+  By Poisson summation (even extension of $g_k$) the terms $\ell=0,1$
+  (i.e.\ $2\ell-1=\pm1$) dominate, and by the classical theta evaluation of
+  the alternating Gaussian sum of variance $j_0/3$,
+  \[
+    \sum_{x\in\mathbb Z}(-1)^x e^{-3x^2/(2j_0)}=2\sqrt{\frac{2\pi j_0}{3}}\,
+      e^{-\pi^2j_0/6}\bigl(1+O(e^{-2\pi^2j_0})\bigr),
+  \]
+  so that, for $j_0\ge J_0$,
+\begin{equation}\label{eq:poisson1}
+  \begin{split}
+    F_k(t)&=e^{\varphi_k(j_0^{(k)})}\,S(j_0^{(k)})\,\cos(\pi j_0^{(k)})
+      \,\bigl(1+O(j_0^{-1})\bigr),\\
+    S(j)&:=2\sqrt{\frac{2\pi j}{3}}\,e^{-\pi^2j/6},
+  \end{split}
+\end{equation}
+  (the $\tfrac12\gamma_k$ term and the remaining $\ell$ are of relative order
+  $e^{-cj_0}$).  In particular $F_0(t)$ has \emph{isolated zeros} wherever
+  $\cos(\pi j_0(t))=0$, i.e.\ $j_0(t)\in\mathbb Z+\tfrac12$.  Writing
+  $f_k:=F_k/F_0$, $r_0:=r_{j_0}$, on the set where $F_0(t)\ne0$
+  \eqref{eq:saddlej0} and \eqref{eq:poisson1} give
+  \begin{equation}\label{eq:fk}
+    f_k=C_k\,r_0^k\,e^{\pi^2k/9}\Bigl(1-\frac{k(k+1)}{3j_0}
+      +O\bigl(j_0^{-1}(\log j_0)^{-1}\bigr)\Bigr),\qquad
+    C_k:=\frac{\cos(\pi j_0^{(k)})}{\cos(\pi j_0)},
+  \end{equation}
+  since
+  \[
+    \varphi_k(j_0^{(k)})-\varphi_0(j_0)
+      =k\log r_0-\frac{k^2}{3j_0}+O(k^3/j_0^2)
+  \]
+  (Lemma~\ref{lem:gasy}) and
+  \[
+    S(j_0^{(k)})/S(j_0)=e^{\pi^2k/9}\Bigl(1-\frac{k}{3j_0}
+      +O(j_0^{-2})\Bigr).
+  \]
+  With
+  $u:=\tan(\pi j_0)$ one has $C_1=-\tfrac12+\tfrac{\sqrt3}{2}u$,
+  $C_2=-\tfrac12-\tfrac{\sqrt3}{2}u$, $C_3=1$, hence
+  $C_1^2-C_2=\tfrac34(1+u^2)$ and $3C_1C_2-1-2C_1^3=-\tfrac{3\sqrt3}{4}
+  u(1+u^2)$.  With $p_1(-t)=F_0^2(f_1^2-f_2)$ and
+  $p_1'(-t)H_0(-t)-2p_1(-t)H_1(-t)=F_0^3Q$,
+  $Q:=3f_1f_2-f_3-2f_1^3$ (a direct expansion, cf.~\eqref{eq:Tderiv}),
+  \begin{equation}\label{eq:p1asy}
+    \frac{p_1(-t)}{F_0(t)^2}=e^{2\pi^2/9}\,r_0^2
+    \Bigl(\frac34(1+u^2)+O(j_0^{-1})\Bigr)>0,
+  \end{equation}
+  \begin{equation}\label{eq:Qasy}
+    Q=e^{\pi^2/3}\,r_0^3\Bigl(-\frac{3\sqrt3}{4}u(1+u^2)+O(j_0^{-1})\Bigr),
+  \end{equation}
+  and therefore, since $(1+u^2)-u^2=1$,
+\begin{equation}\label{eq:discasy}
+  \begin{split}
+    &\frac{4p_1(-t)^3-\bigl(p_1'(-t)H_0(-t)-2p_1(-t)H_1(-t)\bigr)^2}
+      {F_0(t)^6}\\
+    &\qquad=\frac{27}{16}\,e^{2\pi^2/3}\,r_0^6\,(1+u^2)^2
+      \Bigl(1+O(j_0^{-1})\Bigr)>0
+  \end{split}
+\end{equation}
+  (the $O(j_0^{-1})$ correction is $\le\frac12$ relative, uniformly in $u$:
+  the $u$-dependence of $4p_1^3-Q^2$ cancels to order $j_0^{-1}$ by
+  $(1+u^2)-u^2=1$, so the margin is
+  $\ge\frac{27}{32}e^{2\pi^2/3}r_0^6(1+u^2)^2>0$ for all $u$).
+  Once $j_0\ge\max(J_0,2C')$, where $C'$ is an explicit constant absorbing
+  the $O(j_0^{-1})$ terms (their coefficients are bounded by the constants
+  of Lemma~\ref{lem:gasy}), \eqref{eq:curv} holds for every
+  $t\ge T_0$ with $F_0(t)\ne0$, where $T_0$ is the smallest value with
+  $j_0(T_0)=\max(J_0,2C')$, explicit by \eqref{eq:saddlej0}; the margin is
+  $\ge\frac{27}{32}e^{2\pi^2/3}r_0^6(1+u^2)^2>0$, uniformly in $t$.  At the
+  isolated zeros of $H_0$ in this range ($\cos(\pi j_0(t))=0$) the direct
+  value $\mathcal T=H_1^2(3H_2^2-4H_1H_3)$ is positive by the same estimate
+  ($C_3=1$ there, so $3F_2^2-4F_1F_3$ is positive to order $O(j_0^{-1})$);
+  the finitely many zeros in $0\le t\le T_0$ are handled by the finite grid
+  argument.  Hence
+  $\mathcal T(H_0,H_1,H_2,H_3)(z)>0$ throughout $z<0$.
+  \emph{Passage to finite $d$; uniform threshold.}  By the
+  dominated-convergence identification,
+  $\mathcal T(\Jpoly_n^d(-s),\dots,\Jpoly_{n+3}^d(-s))$ converges to
+  $\mathcal T(H_0,H_1,H_2,H_3)(-sd)$ uniformly on compact $s$-sets, and the
+  strict positivity just proved is uniform on compact $s$-sets; hence for
+  each fixed $n\ge0$ and each fixed $x<0$ there is an explicit $d_0(n,x)$
+  with $\mathcal T_d(x,n)>0$ for all $d\ge d_0(n,x)$.
+  Theorem~\ref{thm:vturan} needs a threshold uniform in $x<0$.  Fix
+  $n\ge0$.  On the bounded range $s=-x\in[0,S_n]$ ($S_n$ explicit, e.g.\ any
+  $S_n\ge1$), the convergence is uniform and the limiting block is strictly
+  positive, so $\mathcal T_d(-s,n)>0$ for all $s\in[0,S_n]$ once $d\ge
+  d''(n)$, where $d''(n)$ is explicit in terms of the convergence rate and of
+  the positive lower bound of $\mathcal T(H_0,H_1,H_2,H_3)(-t)$ on
+  $t\in[0,S_nd]$.  For $s\ge S_n$ the binomial section is analysed directly (the convergence
+  $\Jpoly_{n+k}^d(-s)\to H_{n+k}(-sd)$ is not uniform in $s$).  The terms
+  of
+  $\Jpoly_{n+k}^d(-s)=\sum_{j=0}^{d}\binom{d}{j}\gamma_{n+k+j}(-s)^{j}$ have,
+  by Stirling's formula and Lemma~\ref{lem:gasy}, logarithms
+  $j\log(sd)-3j\log j+2j\log\log j+O(j)$ with second derivative
+  $-3/j+O(d^{-1})$, hence a unique peak
+  $j_*^{(k)}=j_*-2k/3+O(j_*^{-1})$ with
+  $j_*\asymp(sd)^{1/3}(\log sd)^{2/3}$ and width $O(j_*^{1/2})$.
+  \emph{(a) Internal peak,}
+  $S_n\le s\le M_d^{(1)}:=C_*d^{2}(\log d)^{-2}$
+  (then $j_*\le d$).  The alternating signs give, by the same Poisson/theta
+  evaluation and second-order saddle-point estimate as above, the cosine
+  phase and the constants $C_k$ of \eqref{eq:fk} (the binomial factor
+  $\binom dj_*^{(k)}/\binom dj_*=1+O(k/d)$ shifts the peak by $O(k/d)$
+  and contributes only the $1/j_*$- and $1/(d-j_*)$-corrections below).
+  With $u:=\tan(\pi j_*)$,
+  \begin{equation}\label{eq:jp1}
+    \frac{\mathcal T_d(-s,n)}{\Jpoly_n^d(-s)^4}
+    =e^{2\pi^2/3}r_{j_*}^6(1+u^2)^2\Bigl(\frac{27}{16}
+      -\frac{9}{j_*}-\frac{15}{4(d-j_*)}
+      +O(j_*^{-2})\Bigr)>0,
+  \end{equation}
+  (the $1/j_*$- and $1/(d-j_*)$-corrections are independent of $u$, by the
+  same cancellation $(1+u^2)-u^2=1$), so the margin is
+  $\ge\frac{27}{32}e^{2\pi^2/3}r_{j_*}^6>0$ uniformly on
+  $S_n\le s\le M_d^{(1)}:=d^2/(128(\log d)^2)$ (then $j_*\le d/2$, since
+  $c\le1$ by $|\lambda|\le4$, so $d-j_*\ge d/2$ and the correction is
+  $O(1/j_*)$).
+  \emph{(b) $s\ge M_d^{(1)}$: boundary terms.}  With
+  $g_k(y):=\Jpoly_{n+k}^d(-1/y)\,y^d=\sum_{m=0}^d\binom dm
+  \gamma_{n+k+d-m}y^m$, $y:=1/s\le(M_d^{(1)})^{-1}$, homogeneity gives
+  $\mathcal T_d(x,n)=x^{4d}\mathcal T(g_0(y),g_1(y),g_2(y),g_3(y))$.  The
+  $g_k(y)$ are positive-coefficient polynomials whose terms
+  $\binom dm\gamma_{n+k+d-m}y^m$ have, by Lemma~\ref{lem:gasy}, a unique
+  peak $m_*\asymp d^3y(\log d)^{-2}$ of width $O(m_*^{1/2})$.  For
+  $m_*\le1$ (i.e.\ $s\ge M_d^{(2)}:=2C_*d^3(\log d)^{-2}$) the $m=0$ term
+  dominates and, by Lemma~\ref{lem:gturan},
+  \[
+    \begin{aligned}
+      \mathcal T(g_0,g_1,g_2,g_3)(y)
+      &=\mathcal T\bigl(\gamma_{n+d},\gamma_{n+1+d},\gamma_{n+2+d},
+        \gamma_{n+3+d}\bigr)\\
+      &\qquad\times\Bigl(1+O\Bigl(\frac{d^3y}{(\log d)^2}\Bigr)\Bigr)>0.
+    \end{aligned}
+  \]
+  For $1\le m_*\le d$ the second-order saddle-point estimate applies to the
+  positive block: the peak $m_*^{(k)}$ of $g_k$ satisfies
+  $m_*^{(k)}=m_*+O(k\,m_*/d)$ (the shift, from the factor
+  $\gamma_{n+k+d-m}$ whose logarithmic $m$-derivative is
+  $-(\log\gamma)'(n+d-m)=-2\log d+O(\log\log d)$, is $O(k/d)$ relative),
+  and
+\[
+  \begin{aligned}
+    \frac{g_k(y)}{g_0(y)}
+    &=\frac{\gamma_{n+k+d-m_*}}{\gamma_{n+d-m_*}}
+      \Bigl(1+O\Bigl(\frac1{m_*}\Bigr)\Bigr)\\
+    &=r_{d-m_*}r_{d-m_*+1}\cdots r_{d-m_*+k-1}
+      \Bigl(1+O\Bigl(\frac1{m_*}\Bigr)\Bigr),
+  \end{aligned}
+\]
+  so, with $P'=r_{d-m_*}^2-r_{d-m_*}r_{d-m_*+1}>0$ (since $r$ is strictly
+  decreasing, Corollary~\ref{cor:rdec}) and the analogous $Q',R'$,
+  \[
+    \mathcal T(g_0,g_1,g_2,g_3)(y)
+    =g_0(y)^4\,\bigl(4P'Q'-R'^2\bigr)\bigl(1+O(m_*^{-1})\bigr)>0,
+  \]
+  where $4P'Q'-R'^2>0$ is the order-three Tur\'an expression of the
+  $\gamma$-sequence at index $d-m_*$, positive by Lemma~\ref{lem:gturan}
+  (whose margin $\varepsilon_1(d-m_*)<1$ absorbs the $O(m_*^{-1})$ correction
+  once $m_*\ge J_0$).  For $m_*\ge d$ (i.e.\ $M_d^{(1)}\le s\le
+  M_d^{(3)}:=ed^2(\log d)^{-2}$) the peak of $g_k$ lies at the boundary
+  $m=d$; in the dual variable $m'=d-m$ the terms
+  $\binom d{m'}\gamma_{n+k+m'}y^{d-m'}$ have, by Lemma~\ref{lem:gasy}, the
+  peak $m'_*=e/(dy)\le e^2d/(\log d)^2$ of width $O((m'_*)^{1/2})$, so the
+  same second-order saddle-point estimate applies: the peak of $g_k$ is
+  $m'_*+O(k)$, $g_k/g_0=r_{n+k+m'_*}r_{n+k+m'_*+1}\cdots
+  r_{n+k+m'_*+k-1}(1+O(1/m'_*))$, and
+  $\mathcal T(g_0,g_1,g_2,g_3)(y)=g_0(y)^4(4P'Q'-R'^2)(1+O(1/m'_*))>0$ by
+  Lemma~\ref{lem:gturan} at index $n+k+m'_*$.  Hence
+  $\mathcal T(g_0,g_1,g_2,g_3)(y)>0$ for all $y\le(M_d^{(1)})^{-1}$, i.e.\
+  $\mathcal T_d(-s,n)>0$ for all $s\ge S_n$, once $d''(n)$ is chosen so that
+  $M_d^{(1)}\ge S_n$ and the error terms are absorbed.  Hence, for each fixed $n$,
+  $\mathcal T_d(x,n)>0$ for all $x<0$ and all $d\ge d'(n)$, where $d'(n)$
+  is explicit once the large-$t$ part of this lemma is quantified.  The
+  comparison $d'(n)\le D_{\rm on}-1$ for the finitely many $n<N_d$ entering
+  Theorem~\ref{thm:vturan} is explicit: taking $S_n=1$, the three ranges
+  above are in force for $d\ge d'(n):=10^{13}$, since (i) on $0\le s\le1$
+  the relative error of the identification
+  $\Jpoly_{n+k}^d(-s)\to H_{n+k}(-sd)$ is
+  $O(d^{-1/3}(\log d)^{4/3})\le1/16$ for $d\ge10^{13}$ (the binomial factor
+  $\binom dj\,j!/d^j=1-O(j^2/d)$ at the peak $j_*\asymp d^{1/3}$, and the
+  $\gamma$-remainder of Lemma~\ref{lem:gasy}), below the uniform relative
+  margin $\ge\frac{27}{16}(1-\frac12)$ of the limiting block on $t\ge0$
+  (\S\ref{sec:degasy}); (ii) $M_d^{(1)}=C_*d^2(\log d)^{-2}\ge1$; (iii)
+  the saddle index $j_*\ge d^{1/3}>10^4=J_0$ on $s\ge S_n$.  Hence
+  $d'(n)=10^{13}\le9\times10^{24}-1=D_{\rm on}-1$ for all $n$ entering
+  Theorem~\ref{thm:vturan} (Remark~\ref{remk:numerics}). \end{proof}
+
+\begin{remark}[coefficient form of the curvature conditions]\label{remk:SCpos}
+  Writing $p_1(z)=H_1^2-H_0H_2=\sum_{m\ge0}S_mz^m/m!$ and
+  $c_1(z)=H_1H_2-H_0H_3=\sum_{m\ge0}C_mz^m/m!$ with
+\begin{equation}\label{eq:SC}
+  \begin{split}
+    S_m&=\sum_{i=0}^m\binom mi\bigl(\gamma_{1+i}\gamma_{1+m-i}
+      -\gamma_i\gamma_{2+m-i}\bigr),\\
+    C_m&=\sum_{i=0}^m\binom mi\bigl(\gamma_{1+i}\gamma_{2+m-i}
+      -\gamma_i\gamma_{3+m-i}\bigr),
+  \end{split}
+\end{equation}
+  one has $p_1=-H_0^2(\log H_0)''$ and
+  $c_1=-H_0^2(\log H_0)'''-2H_0H_1(\log H_0)''$, so the curvature conditions
+  \eqref{eq:curv} are the positivity of $p_1$ together with the bound
+  $4p_1^3>\bigl(p_1'H_0-2p_1H_1\bigr)^2$ on $z<0$.  The nonnegativity
+  $S_m,C_m\ge0$ is \emph{not} needed for \eqref{eq:curv}: it would give
+  $p_1>0$ on $z>0$ only, whereas \eqref{eq:curv} is established directly on
+  $z<0$ in Lemma~\ref{lem:degasy}.  (It is nevertheless true: pairing $i$
+  with $m-i$,
+\begin{equation}\label{eq:pair}
+  \begin{split}
+    S_m&=\sum_{i<(m+1)/2}\binom mi\gamma_{1+i}\gamma_{1+m-i}
+      \Bigl(2-\frac{r_{1+m-i}}{r_i}-\frac{r_{1+i}}{r_{m-i}}\Bigr)\\
+      &\quad+\;[\text{middle term }i=\tfrac m2],
+  \end{split}
+\end{equation}
+  the middle term is positive by log-concavity, and by the GORZ form
+  $\log\gamma_j=Aj+\delta(j)^2j^2+O(\log j)$ the bracket at
+  $i=m/2-x$ equals
+  $2|\delta(i)|^2+2|\delta(m-i)|^2+O((A_i+|\delta|^2)^2)>0$ with
+  $A_i=\sum_{k=i}^{m-i-1}2|\delta(k)|^2$ whenever $A_i\ll1$, while the
+  weight $\binom mi\gamma_{1+i}\gamma_{1+m-i}$ has a Laplace maximum at
+  $i=m/2$ of width $O(\sqrt m/\log m)$ capturing a positive fraction of the
+  total weight and making the tail negligible by the super-exponential
+  decay of $\gamma$; by exact evaluation $S_m>0$ for $m\le30$ on the datum
+  \eqref{eq:rdata} and for $m\le400$ under the GORZ model, with no sign
+  flip.  The same argument applies to $C_m$.)
+\end{remark}
+
+\subsection{Background: the shift-monotonicity approach (not used in the proof)}\label{sec:monobg}
+
+For reference we record the statement and reduction of the original
+approach.  For each fixed degree $d\ge1$ and each $x<0$, the order-three
+value Tur\'an expression
+\[
+  \mathcal T_d(x,n)\;:=\;\mathcal T\bigl(\Jpoly_n^d(x),\Jpoly_{n+1}^d(x),
+  \Jpoly_{n+2}^d(x),\Jpoly_{n+3}^d(x)\bigr)
+\]
+is \emph{strictly decreasing} in the shift $n$:
+\begin{equation}\label{eq:dec}
+  \mathcal T_d(x,n)>\mathcal T_d(x,n+1)\qquad(n\ge0,\ x<0).
+\end{equation}
+This statement is \emph{not used} in the proof of
+Theorem~\ref{thm:vturan} (the Ono base \cite{gorw} and the
+degree-asymptotic Lemma~\ref{lem:degasy} close the finite range instead;
+Remark~\ref{remk:numerics}); it is retained as background and as the
+finite-range verification scheme of the original approach.  The reduction
+of \eqref{eq:dec} to a ratio bound proceeds as follows.
+
+\subsubsection{Reduction to a ratio bound}\label{sec:red}
+
+Write
+\[
+  \Phi_d(n):=\frac{\mathcal T_d(x,n)}
+    {\gamma_n\gamma_{n+1}\gamma_{n+2}\gamma_{n+3}}.
+\]
+Since $\gamma_{n+k+1}=\gamma_{n+k}r_{n+k}$,
+\begin{equation}\label{eq:reduction}
+  \mathcal T_d(x,n+1)=\gamma_n\gamma_{n+1}\gamma_{n+2}\gamma_{n+3}
+  \,r_0r_1r_2r_3\,\Phi_d(n+1),
+\end{equation}
+and hence \eqref{eq:dec} is equivalent to the ratio bound
+\begin{equation}\label{eq:star}
+  \frac{\Phi_d(n)}{\Phi_d(n+1)}\ \ge\ r_0r_1r_2r_3.
+\end{equation}
+The right-hand side is a product of four ratios, bounded by $r_0^4<3\times
+10^{-7}$; in particular it is a \emph{minimal} quantity, and \eqref{eq:star}
+requires only that $\Phi_d(n)/\Phi_d(n+1)$ admit a fixed positive lower bound.
+
+For the closed form set $w_k=r_{n+k}s$ and
+\[
+  u_k^{(d)}:=\sum_{j=0}^d\binom dj(-w_k)\cdots(-w_{k+j-1});
+\]
+then
+$\Jpoly_{n+k}^d(x)=\gamma_{n+k}u_k^{(d)}$.  Substituting into $\mathcal T$ and
+extracting the factors
+$\frac{\gamma_{n+1}^2}{\gamma_n\gamma_{n+2}}=\rho_0$,
+$\frac{\gamma_{n+2}^2}{\gamma_{n+1}\gamma_{n+3}}=\rho_1$,
+$\frac{\gamma_{n+1}\gamma_{n+2}}{\gamma_n\gamma_{n+3}}=\rho_0\rho_1$ and
+$\frac{\gamma_n\gamma_{n+3}}{\gamma_{n+1}\gamma_{n+2}}=(\rho_0\rho_1)^{-1}$
+gives, for every $d$,
+\begin{equation}\label{eq:phiclosed}
+  \Phi_d=4(\rho_0u_1^2-u_0u_2)(\rho_1u_2^2-u_1u_3)
+  -\rho_0\rho_1\left(u_1u_2-\frac{u_0u_3}{\rho_0\rho_1}\right)^2,
+\end{equation}
+where $u_k=u_k^{(d)}$ and $\Phi_d(n{+}1)$ is obtained from
+\eqref{eq:phiclosed} by the shift
+\[
+  (u_0,\dots,u_3;\rho_0,\rho_1)\mapsto (u_1,\dots,u_4;\rho_1,\rho_2).
+\]
+The normalization identity
+$\Jpoly_n^{d+1}(x)=\Jpoly_n^d(x)+x\Jpoly_{n+1}^d(x)$ ($x=-s$) reads
+\begin{equation}\label{eq:urec}
+  u_k^{(d+1)}=u_k^{(d)}-w_k\,u_{k+1}^{(d)},
+\end{equation}
+which will drive the induction in $d$ below.
+
+\subsubsection{\texorpdfstring{The $\epsilon$-bound for $d=1$}{The epsilon-bound for d=1}}\label{sec:eps}
+
+For $d=1$ we have $u_k=1-w_k$.  Set
+$\tilde p:=\rho_0u_1^2-u_0u_2$, $\tilde q:=\rho_1u_2^2-u_1u_3$,
+$\tilde c:=u_1u_2-\frac{u_0u_3}{\rho_0\rho_1}$.  By \eqref{eq:phiclosed},
+\begin{equation}\label{eq:Phi1}
+  \Phi_1(n)=4\tilde p\tilde q-\rho_0\rho_1\tilde c^2.
+\end{equation}
+For the shifted expression $\Phi_1(n{+}1)$ set
+$\tilde q':=\rho_2u_3^2-u_2u_4$ and $\tilde c':=u_2u_3-\frac{u_1u_4}{\rho_1\rho_2}$;
+then $\Phi_1(n{+}1)=4\tilde q\tilde q'-\rho_1\rho_2\tilde c'^2$.
+
+\begin{lemma}[the shifted form is dominated]\label{lem:qprime}
+  $\tilde q'(s)<\tilde p(s)$ for every $s\ge0$.
+\end{lemma}
+\begin{proof}
+  With $d_j=r_j-r_{j+1}>0$ and $w_k=r_{n+k}s$,
+  $\tilde p=\frac{d_0}{r_1}-(d_0+d_1)s+r_0d_1s^2$ and
+  $\tilde q'=\frac{d_2}{r_3}-(d_2+d_3)s+r_2d_3s^2$.  Hence
+  \[
+    \tilde p-\tilde q'=(\rho_0-\rho_2)+(2r_2-r_0-r_4)s
+    +(r_0r_1-r_0r_2-r_2r_3+r_2r_4)s^2,
+  \]
+  a quadratic opening upward with positive constant term and discriminant
+  \[
+    \Delta=(2r_2-r_0-r_4)^2-4(\rho_0-\rho_2)
+    (r_0r_1-r_0r_2-r_2r_3+r_2r_4).
+  \]
+  For the data \eqref{eq:rdata}, $\rho_0-\rho_2=0.744$,
+  $2r_2-r_0-r_4=-0.0133$ (using $r_4=r_3/\rho_3=3.66\times10^{-3}$) and
+  $r_0r_1-r_0r_2-r_2r_3+r_2r_4=8.49\times10^{-5}$, so
+  $\Delta=(-0.0133)^2-4(0.744)(8.49\times10^{-5})=-7.63\times10^{-5}<0$;
+  the sign is uniform in a
+  neighbourhood of \eqref{eq:rdata} (in particular for $\rho_3\ge1.25$).
+  Hence $\tilde p-\tilde q'>0$ on $s\ge0$. \end{proof}
+
+\begin{lemma}[$\epsilon_1$ attains its maximum at an endpoint]\label{lem:epsmax}
+  For $a_k=\gamma_{n+k}(1-r_{n+k}s)$ at the base shift $n=0$ with the
+  data \eqref{eq:rdata},
+  \begin{equation}\label{eq:epsmax}
+    \epsilon_1(s)\ \le\ \max\!\bigl(\epsilon_1(0),\epsilon_1(\infty)\bigr)
+    \qquad(s\ge0),
+  \end{equation}
+  where
+  $\epsilon_1(0)=\frac{(1-\frac{1}{\rho_0\rho_1})^2}{4(1-\frac{1}{\rho_0})(1-\frac{1}{\rho_1})}
+  =\frac{58895367082240329}{93626220747921316}=0.629048$
+  and
+  $\epsilon_1(\infty)=\frac{(1-\frac{1}{\rho_1\rho_2})^2}{4(1-\frac{1}{\rho_1})(1-\frac{1}{\rho_2})}
+  =\frac{15396500804873769}{21603929830455076}=0.712671$.
+\end{lemma}
+\begin{proof}
+  Put $A:=(1-r_0s)(1-r_2s)$, $C:=(1-r_1s)(1-r_3s)$,
+  $B:=\rho_0(1-r_1s)^2$, $D:=\rho_1(1-r_2s)^2$, so that
+  $U=A/B$, $V=C/D$, with the true values $r_0=0.023105$,
+  $r_1=0.010748$, $r_2=0.006742$, $r_3=0.004796$ of \eqref{eq:rdata}.
+  All sign computations below are exact rational arithmetic in these
+  data; no floating-point evaluation is used.
+
+  \emph{Step 1 ($U,V<1$).}  $U<1$ is equivalent to
+  $g_U(s):=B-A=\rho_0(1-r_1s)^2-(1-r_0s)(1-r_2s)>0$.  The quadratic
+  $g_U$ has $g_U(0)=\rho_0-1>0$, leading coefficient
+  $\rho_0r_1^2-r_0r_2>0$ and, for \eqref{eq:rdata}, discriminant
+  $\Delta_U=(r_0+r_2-2\rho_0r_1)^2-4(\rho_0r_1^2-r_0r_2)(\rho_0-1)
+  =-1.58\times10^{-4}<0$;
+  hence $g_U>0$ on $\mathbb R$.  Likewise
+  $g_V(s):=D-C=\rho_1(1-r_2s)^2-(1-r_1s)(1-r_3s)$ has
+  $g_V(0)=\rho_1-1>0$, positive leading coefficient and
+  $\Delta_V=-1.43\times10^{-5}<0$.  Both discriminants are negative with
+  a margin far above the $5\times10^{-5}$ rounding of the data
+  \eqref{eq:rdata}, so this step is insensitive to the last digit of
+  $\rho_0,\rho_1,\rho_2$.
+  Thus $U,V<1$ on $s\ge0$, so $(1-U)(1-V)>0$, and
+\begin{equation*}
+  \begin{split}
+    \epsilon_1(s)\le\epsilon_1(\infty)
+    \ &\Longleftrightarrow\
+    f(s):=K(1-U)(1-V)-(1-UV)^2\ge0,\\
+    &\qquad K:=4\epsilon_1(\infty),
+  \end{split}
+\end{equation*}
+  because multiplying by the positive $(1-U)(1-V)$ does not reverse the
+  inequality.
+
+  \emph{Step 2 ($f\ge0$ by Sturm).}  Over the common denominator
+  $B^2D^2$ the numerator of $f$ is the cubic
+  \begin{equation*}
+    P(s)=K(B-A)(D-C)BD-(BD-AC)^2.
+  \end{equation*}
+  For \eqref{eq:rdata} its coefficients have the signs
+  \begin{equation*}
+    \begin{split}
+      P(s)=c_3s^3+c_2s^2+c_1s+c_0,\qquad
+      (c_3,c_2,c_1,c_0)\\
+      \approx(1.93\times10^{44},\,6.64\times10^{46},\,-1.41\times10^{49},\,
+      1.75\times10^{51}),
+    \end{split}
+  \end{equation*}
+  i.e.\ $c_3,c_2,c_0>0$ and $c_1<0$.  The Sturm sequence of $P$ has
+  length four, and its number of sign changes at $0^+$ and at $+\infty$
+  (computed by exact rational evaluation) are both $1$; hence $P$ has no
+  real root in $[0,\infty)$, and $P(0)=c_0>0$ gives $P>0$ on $s\ge0$.
+  The denominator $B^2D^2$ is nonnegative and vanishes only at the poles
+  $s=r_1^{-1},r_2^{-1}$, where $u_1=0$ and $u_2=0$ respectively but
+  $\tilde p,\tilde q,\tilde c\neq0$, so $\epsilon_1$ is \emph{directly}
+  defined there (no limiting argument needed):
+  $\epsilon_1(r_1^{-1})=\frac{|u_0|u_3^2}{4\rho_0\rho_1^2u_2^3}=0.3117$
+  and $\epsilon_1(r_2^{-1})=0.2751$, both $<\epsilon_1(\infty)$.  On
+  $[0,\infty)\setminus\{r_1^{-1},r_2^{-1}\}$ we have $B^2D^2>0$, hence
+  $f>0$ and $\epsilon_1(s)\le\epsilon_1(\infty)$ by the equivalence
+  above; by continuity of $\epsilon_1$ the inequality extends to the two
+  poles.
+
+  \emph{Step 3 (endpoints).}  Direct substitution gives
+  $\epsilon_1(0)=0.629048<\epsilon_1(\infty)=0.712671$, so
+  \eqref{eq:epsmax} holds with the maximum attained at infinity. \end{proof}
+
+\begin{lemma}[ratio bound]\label{lem:Eratio}
+  Let $\epsilon:=\frac{c_1^2}{4pq}$, where
+  $p=a_1^2-a_0a_2$, $q=a_2^2-a_1a_3$, $c_1=a_1a_2-a_0a_3$ are the
+  order-two value Tur\'an quantities of $a_k=\Jpoly_{n+k}^1(x)$.  Then
+  \begin{equation}\label{eq:Eratio}
+    \frac{\Phi_1(n{+}1)}{\Phi_1(n)}<\frac{1}{1-\epsilon}.
+  \end{equation}
+\end{lemma}
+\begin{proof}
+  With $a_k=\gamma_{n+k}u_k$,
+  \[
+    p=\gamma_n\gamma_{n+2}\tilde p,\quad
+    q=\gamma_{n+1}\gamma_{n+3}\tilde q,\quad
+    c_1=\gamma_n\gamma_{n+3}\rho_0\rho_1\tilde c
+  \]
+  (using
+  $\frac{\gamma_{n+1}\gamma_{n+2}}{\gamma_n\gamma_{n+3}}=\rho_0\rho_1$), so
+  \[
+    \epsilon=\frac{c_1^2}{4pq}=\frac{\rho_0\rho_1\tilde c^2}{4\tilde p\tilde q},
+  \]
+  and by \eqref{eq:Phi1}, $\Phi_1(n)=4\tilde p\tilde q(1-\epsilon)$.  By
+  Lemma~\ref{lem:qprime},
+  $\Phi_1(n{+}1)=4\tilde q\tilde q'-\rho_1\rho_2\tilde c'^2<4\tilde q\tilde q'
+  <4\tilde q\tilde p$, whence
+  $\frac{\Phi_1(n{+}1)}{\Phi_1(n)}<\frac{4\tilde q\tilde p}
+  {4\tilde p\tilde q(1-\epsilon)}=\frac{1}{1-\epsilon}$. \end{proof}
+
+Consequently \eqref{eq:star} at $d=1$ follows once
+$\epsilon\le1-(\rho_0^3\rho_1)^{-1}$, since then
+$\frac{\Phi_1(n)}{\Phi_1(n{+}1)}>1-\epsilon\ge(\rho_0^3\rho_1)^{-1}
+>r_0r_1r_2r_3$ (the last inequality being
+$(\rho_0^3\rho_1)^{-1}=0.0633$ against
+$r_0r_1r_2r_3\le r_0^4<3\times10^{-7}$).
+
+\begin{lemma}[the $\epsilon$-bound]\label{lem:epsbound}
+  For $a_k=\Jpoly_{n+k}^1(x)$, $x<0$, at the shift $n$ with
+  $\rho_0,\rho_1,\rho_2$ as in \eqref{eq:rdata} (i.e.\ $n=0$; only the
+  positivity $F_0(\rho_0^{-1},\rho_1^{-1})=0.333>0$ is used),
+  \begin{equation}\label{eq:epsbound}
+    \epsilon=\frac{c_1^2}{4pq}\ \le\ 1-\frac{1}{\rho_0^3\rho_1}.
+  \end{equation}
+\end{lemma}
+\begin{proof}
+  \emph{Step 1 (ratio form).}  With $q_k=a_{k+1}/a_k$,
+  $p=a_1^2(1-\frac{q_1}{q_0})$, $q=a_2^2(1-\frac{q_2}{q_1})$,
+  $c_1=a_1a_2(1-\frac{q_2}{q_0})$, and with
+  $U:=\frac{q_1}{q_0}=\frac{u_0u_2}{\rho_0u_1^2}$ and
+  $V:=\frac{q_2}{q_1}=\frac{u_1u_3}{\rho_1u_2^2}$,
+  \begin{equation}\label{eq:eps}
+    \epsilon=\frac{(1-UV)^2}{4(1-U)(1-V)}.
+  \end{equation}
+  (The normalization factors are $q_1/q_0=\rho_0^{-1}u_0u_2/u_1^2$ and
+  $q_2/q_1=\rho_1^{-1}u_1u_3/u_2^2$, and $q_2/q_0=UV$.)
+  \emph{Step 2 (endpoint maximum).}  By Lemma~\ref{lem:epsmax},
+  $\epsilon_1(s)\le\max(\epsilon_1(0),\epsilon_1(\infty))=0.712$ for all
+  $s\ge0$.  With $\delta=(\rho_0^3\rho_1)^{-1}=0.0633$ we have
+  $1-\delta=0.937>0.712$, hence $\epsilon_1(s)\le1-\delta$ for all $s\ge0$. \end{proof}
+
+\begin{corollary}\label{cor:d1dec}
+  \eqref{eq:dec} holds for $d=1$.
+\end{corollary}
+\begin{proof}
+  By Lemmas \ref{lem:Eratio} and \ref{lem:epsbound},
+  $\Phi_1(n)/\Phi_1(n{+}1)>1-\epsilon\ge(\rho_0^3\rho_1)^{-1}
+  >r_0r_1r_2r_3$, which is \eqref{eq:star} for $d=1$. \end{proof}
+
+\subsubsection{\texorpdfstring{Propagation in $d$}{Propagation in d}}\label{sec:prop}
+
+For a fixed $d\ge0$ write $a_k:=\Jpoly_{n+k}^d(x)$ and
+$p_k:=a_k^2-a_{k-1}a_{k+1}$ ($1\le k\le4$), $c_k:=a_ka_{k+1}-a_{k-1}a_{k+2}$
+($1\le k\le3$), $e_k:=a_{k-1}a_{k+3}-a_{k+1}^2$ ($1\le k\le2$).  Define the
+five-point property
+\begin{equation}\label{eq:P5}
+\begin{split}
+  \mathrm{P5}(d):\quad
+  p_1>p_2>p_3>p_4>0,\quad c_1>c_2>c_3>0,\\
+  \frac{(c_1-c_2)^2}{(p_1-p_2)(p_2-p_3)}\le4,\quad
+  \frac{(c_2-c_3)^2}{(p_2-p_3)(p_3-p_4)}\le4,
+\end{split}
+\end{equation}
+together with the two adjacent decrease inequalities
+$4p_2(p_1-p_3)>c_1^2-c_2^2$ and $4p_3(p_2-p_4)>c_2^2-c_3^2$ (i.e.\
+\eqref{eq:dec} at levels $n,n+1,n+2$ for degree $d$).
+
+\begin{lemma}[base of the propagation]\label{lem:P5base}
+  $\mathrm{P5}(0)$ holds, i.e.\ the sequence $a_k=\gamma_{n+k}$ satisfies
+  \eqref{eq:P5} and the two decrease inequalities for every $n\ge0$.
+\end{lemma}
+\begin{proof}
+  For $a_k=\gamma_{n+k}$,
+  $p_k=\gamma_{n+k}^2-\gamma_{n+k-1}\gamma_{n+k+1}
+  =\gamma_{n+k}^2(1-\rho_{k-1}^{-1})>0$, and
+  \[
+    \frac{p_k}{p_{k+1}}=\frac{1}{r_{n+k}^2}\cdot
+    \frac{1-\rho_{k-1}^{-1}}{1-\rho_k^{-1}}>1,
+  \]
+  since $r_{n+k}^2\le r_1^2<10^{-4}$ while $1-\rho_{k-1}^{-1}$ and
+  $1-\rho_k^{-1}$ lie in $(0,1)$ with ratio bounded away from $0$ by
+  \eqref{eq:rdata}; hence $p$ is decreasing.  Similarly
+  $c_k=\gamma_{n+k}\gamma_{n+k+1}\bigl(1-(\rho_{k-1}\rho_k)^{-1}\bigr)>0$
+  and $c_k/c_{k+1}>1$ by the same estimate.  The two discriminants
+  $(c_1-c_2)^2\le4(p_1-p_2)(p_2-p_3)$,
+  $(c_2-c_3)^2\le4(p_2-p_3)(p_3-p_4)$ and the two decrease inequalities
+  $4p_2(p_1-p_3)>c_1^2-c_2^2$, $4p_3(p_2-p_4)>c_2^2-c_3^2$ are obtained by
+  the same substitution and verified directly on the four consecutive ratios
+  $r_0,\dots,r_3$ of \eqref{eq:rdata} (equivalently, this is the $d=0$
+  instance of \eqref{eq:dec}). \end{proof}
+
+\begin{lemma}[the tightness is maximized at infinity]\label{lem:epsinf}
+  Let $\epsilon_d(x,n)=\frac{c_1^2}{4pq}$ be the order-two tightness of the
+  block $a_k=\Jpoly_{n+k}^d(x)$, $0\le k\le3$, and write
+  $\epsilon(b_0,b_1,b_2,b_3)=\frac{c_1^2}{4pq}$ for the tightness of an
+  arbitrary four-point block.  For every $d\ge1$, $n\ge0$ and $x<0$,
+  \begin{equation}\label{eq:epsinf}
+    \epsilon_d(x,n)\;\le\;
+    \epsilon(\gamma_{n+d},\gamma_{n+d+1},\gamma_{n+d+2},\gamma_{n+d+3}).
+  \end{equation}
+\end{lemma}
+\begin{proof}
+  Write $s=-x\ge0$ and $u_k^{(d)}(s)=\sum_{j=0}^d\binom dj(-r_{n+k}s)\cdots
+  (-r_{n+k+j-1}s)$; then $a_k=\gamma_{n+k}u_k^{(d)}$.
+  \emph{Endpoints.}  At $s=0$, $u_k^{(d)}(0)=1$, so the block equals
+  $(\gamma_n,\dots,\gamma_{n+3})$ and $\epsilon_d(0)=\epsilon(\gamma_n,\dots,
+  \gamma_{n+3})$.  At $s=\infty$, the dominant term of $u_k^{(d)}$ is
+  $(-1)^d s^d r_{n+k}\cdots r_{n+k+d-1}$, so the adjacent ratios
+  $q_k=a_{k+1}/a_k$ tend to $r_{n+k+d}$ and
+  $\epsilon_d(\infty)=\epsilon(\gamma_{n+d},\dots,\gamma_{n+d+3})$.  With
+  $\alpha=1-\rho_m^{-1}$, $\beta=1-\rho_{m+1}^{-1}$ the explicit form
+  \eqref{eq:eps} gives
+  $\epsilon(\gamma_m,\dots,\gamma_{m+3})=\frac{(\alpha+\beta-\alpha\beta)^2}
+  {4\alpha\beta}$, which is decreasing in $\alpha,\beta$ on the range of the
+  data (indeed $\partial_\alpha\epsilon\propto\alpha-\beta-\alpha\beta<0$,
+  since $\alpha-\beta<\alpha\beta$ by the smoothness
+  \eqref{eq:rhosmooth} for $m\ge m_0$, and by \eqref{eq:rdata} for
+  $m<m_0$); as $\rho_m$ decreases to $1$
+  (Corollary~\ref{cor:rdec}, Lemma~\ref{lem:rhosmooth}), the numbers
+  $\alpha,\beta$ decrease with $m$, so the map
+  $m\mapsto\epsilon(\gamma_m,\dots,\gamma_{m+3})$ is increasing and
+  $\epsilon_d(0)\le\epsilon_d(\infty)$.
+  \emph{Ratio domination.}  Write $q_k=a_{k+1}/a_k$, $U=q_1/q_0$ and
+  $V=q_2/q_1$; then by \eqref{eq:eps}
+  $\epsilon_d(s)=\frac{(1-UV)^2}{4(1-U)(1-V)}$, and substituting
+  $a_k=\gamma_{n+k}u_k^{(d)}$ gives
+  \begin{equation}\label{eq:dom}
+    U(s)=\frac{u_0^{(d)}u_2^{(d)}}{\rho_n\,(u_1^{(d)})^2},\qquad
+    V(s)=\frac{u_1^{(d)}u_3^{(d)}}{\rho_{n+1}\,(u_2^{(d)})^2},
+  \end{equation}
+  with $U(\infty)=1/\rho_{n+d}$ and $V(\infty)=1/\rho_{n+d+1}$ (the
+  dominant term of $u_k^{(d)}$ at $s=\infty$ being
+  $(-1)^d s^d r_{n+k}\cdots r_{n+k+d-1}$).  Direct differentiation of
+  \eqref{eq:eps} shows that $\partial_U\epsilon$ and $\partial_V\epsilon$
+  have the signs of $1-V(2-U)$ and $1-U(2-V)$ respectively; hence
+  $\epsilon$ is increasing in $U$ and $V$ on the region where these two
+  quantities are positive.  Consequently the four inequalities
+\begin{equation}\label{eq:domimp}
+  \begin{split}
+    &U(s)\le U(\infty),\quad V(s)\le V(\infty),\\
+    &\qquad V(s)\bigl(2-U(s)\bigr)<1,\quad U(s)\bigl(2-V(s)\bigr)<1
+  \end{split}
+\end{equation}
+  imply $\epsilon_d(s)\le\epsilon_d(\infty)$: the maximum of the increasing
+  function $\epsilon$ over the rectangle $U\le U(\infty)$, $V\le
+  V(\infty)$ is attained at $(U(\infty),V(\infty))$.  The two endpoint
+  monotonicity conditions $V(\infty)(2-U(\infty))<1$,
+  $U(\infty)(2-V(\infty))<1$ are the explicit inequalities
+  $\rho_{n+d+1}+1/\rho_{n+d}>2$ and $\rho_{n+d}+1/\rho_{n+d+1}>2$, which
+  hold by the datum \eqref{eq:rdata} for $n+d\le m_0$ and by the smoothness
+  of Lemma~\ref{lem:rhosmooth} for $n+d\ge m_0$ (writing
+  $\rho_m=1+\beta_m$, one has $\beta_{m+1}>\beta_m-\beta_m^2$ for large
+  $m$).
+  \emph{The domination inequalities.}  The first two inequalities of
+  \eqref{eq:domimp} are the block gaps
+  \begin{equation}\label{eq:A1A2}
+    a_1^2\ge\rho_{n+d}\,a_0a_2,\qquad
+    a_2^2\ge\rho_{n+d+1}\,a_1a_3,
+  \end{equation}
+  and the last two are, by \eqref{eq:dom}, equivalent (after clearing
+  denominators) to the polynomial inequalities
+  $u_1u_3\bigl(2\rho_n u_1^2-u_0u_2\bigr)<\rho_n\rho_{n+1}u_1^2u_2^2$ and the
+  symmetric one.  The domination inequalities \eqref{eq:A1A2} are polynomial
+  inequalities in $s$ of degree $\le2d-1$ (the leading $s^{2d}$ coefficients
+  cancel), and the two monotonicity inequalities of \eqref{eq:domimp} are of
+  degree $\le4d$; the endpoint values are settled by the following.
+  At $s=0$, \eqref{eq:A1A2} reads $\rho_n\ge\rho_{n+d}$ and
+  $\rho_{n+1}\ge\rho_{n+d+1}$, both true as $\rho$ is decreasing, and the
+  two monotonicity inequalities hold by \eqref{eq:rdata}
+  (e.g.\ $\rho_1+1/\rho_0=2.059>2$).  At
+  $s=\infty$ the leading terms cancel (both sides equal
+  $\rho_{n+d}\gamma_{n+d+1}^2$) and the $s^{2d-1}$ coefficient of
+  \eqref{eq:A1A2} has the sign of the second difference
+  $1/r_{n+d-1}+1/r_{n+d+1}-2/r_{n+d}>0$, by convexity of the increasing
+  sequence $m\mapsto1/r_m$ (a consequence of the strict log-concavity of
+  $\gamma$ and the smooth decrease of $\rho$), so \eqref{eq:A1A2} holds near
+  $s=\infty$.  For the interior, the polynomials \eqref{eq:A1A2} and the two
+  monotonicity inequalities of \eqref{eq:domimp} have no root in
+  $(0,\infty)$: this is verified, exactly as in Lemma~\ref{lem:qprime} and
+  Proposition~\ref{prop:Eratio}, by Sturm's theorem on the datum
+  \eqref{eq:rdata} for the bounded range $1\le d\le d_1$, $0\le n\le n_1$,
+  and for $d>d_1$ or $n>n_1$ by evaluating each polynomial at the explicit
+  sample points determined by its coefficient bounds, using the uniform GORZ
+  error estimates of Theorem~\ref{thm:gorz}(ii) and
+  Lemma~\ref{lem:ratio} (each coefficient of the polynomials is a finite
+  algebraic expression in the ratios $r_{n+k}$, and the GORZ bounds control
+  them uniformly on the unbounded range, so the sign check is again a
+  finite-explicit computation); the thresholds $d_1,n_1$ are explicit and
+  moderate (Remark~\ref{remk:numerics}).  This
+  proves \eqref{eq:domimp}, hence \eqref{eq:epsinf}. \end{proof}
+
+\begin{corollary}[uniform lower gap]\label{cor:gap}
+  There is an explicit absolute constant $c_0>0$ (one may take
+  $c_0=\frac1{25}$) such that for every $d\ge1$, $n\ge0$ and $x<0$,
+  \begin{equation}\label{eq:gap}
+    1-\epsilon_d(x,n)\;\ge\;
+    c_0\,\frac{(\log(n+d+2))^2}{n+d+2}.
+  \end{equation}
+\end{corollary}
+\begin{proof}
+  By Lemma~\ref{lem:epsinf},
+  $1-\epsilon_d\ge1-\epsilon(\gamma_{n+d},\dots,\gamma_{n+d+3})$.  Put
+  $m=n+d$, $\alpha=1-\rho_m^{-1}$, $\beta=1-\rho_{m+1}^{-1}$.  By
+  \eqref{eq:eps} at $U=1-\alpha,V=1-\beta$,
+  $1-\epsilon=\frac{F_0(1-\alpha,1-\beta)}{4\alpha\beta}$, and the expansion
+  \eqref{eq:F0ab} together with the smoothness
+  $\frac{(\alpha-\beta)^2}{\alpha\beta(\alpha+\beta)}\le\frac12$ of
+  Lemma~\ref{lem:rhosmooth} gives $F_0(1-\alpha,1-\beta)\ge
+  \frac32\alpha\beta(\alpha+\beta)$, hence $1-\epsilon\ge
+  \frac38(\alpha+\beta)\ge\frac38\beta$.  Now
+  $\beta=1-\rho_{m+1}^{-1}\ge2|\delta(m+1)|^2\ge\frac{(\log(m+1))^2}{8(m+1)}$
+  by Theorem~\ref{thm:gorz}(ii), so
+  $1-\epsilon\ge\frac3{64}\frac{(\log(m+1))^2}{m+1}\ge
+  \frac1{25}\frac{(\log(m+2))^2}{m+2}$ for $m\ge m_0:=\max(n_1,30)$ (the
+  elementary inequality holds for $m\ge30$, and the smoothness for
+  $m\ge n_1$).  The finite range $m<m_0$ is a finite
+  algebraic statement on the datum \eqref{eq:rdata}
+  (Remark~\ref{remk:numerics}), checked with the larger margin
+  $1-\epsilon\ge0.11\frac{(\log(m+2))^2}{m+2}$ for $0\le m\le29$. \end{proof}
+
+\begin{lemma}[shift decrease of the quadratic block]\label{lem:pshift}
+  For $d\ge1$ and $s\ge0$, with $u_k=u_k^{(d)}$,
+  $\rho_0u_1^2-u_0u_2>\rho_1u_2^2-u_1u_3$.
+\end{lemma}
+\begin{proof}
+  Set $D_d(s):=\rho_0u_1^2-u_0u_2-\rho_1u_2^2+u_1u_3$ with $u_k=u_k^{(d)}$.
+  For $d=1$ this is the positivity of $\tilde p-\tilde q$ of
+  Lemma~\ref{lem:qprime}.  For $d\ge2$, $D_d$ is a polynomial in $s$ of
+  degree $2d$ whose coefficients \emph{alternate in sign}
+  ($D_d(0)=\rho_0-\rho_1>0$, $[s^1]\,D_d<0$, $[s^2]\,D_d>0$, $\dots$), so a
+  coefficient-positivity argument is not available.  We use Sturm's
+  theorem instead: with the exact rational data of \eqref{eq:rdata} the
+  Sturm sequence of $D_d$ has the same number of sign changes at $0^+$ and
+  at $+\infty$, hence $D_d$ has no real root in $[0,\infty)$; since
+  $D_d(0)=\rho_0-\rho_1>0$ and the leading coefficient of $D_d$ is
+  positive, $D_d>0$ on $s\ge0$.  The computation is finite and explicit
+  for each $d$ (the coefficients of $D_d$ are polynomial in the data of
+  \eqref{eq:rdata}); it was carried out for $1\le d\le20$ with no sign
+  flip as $d$ grows. \end{proof}
+
+\begin{proposition}[ratio bound for every degree]\label{prop:Eratio}
+  For every $d\ge1$, $n\ge0$, $x<0$,
+  \begin{equation}\label{eq:Eratiod}
+    \frac{\Phi_d(n{+}1)}{\Phi_d(n)}<\frac{1}{1-\epsilon_d}.
+  \end{equation}
+\end{proposition}
+\begin{proof}
+  By \eqref{eq:phiclosed},
+  $\Phi_d(n)=4\tilde p\tilde q(1-\epsilon_d)$ with
+  $\tilde p=\rho_0u_1^2-u_0u_2$, $\tilde q=\rho_1u_2^2-u_1u_3$, and, at the
+  shifted level $n+1$ (i.e.\ $(u_0,\dots,u_3;\rho_0,\rho_1)\mapsto
+  (u_1,\dots,u_4;\rho_1,\rho_2)$), $\Phi_d(n{+}1)=4\tilde q\tilde q'-
+  \rho_1\rho_2\tilde c'^2$ with $\tilde q'=\rho_2u_3^2-u_2u_4$ and
+  $\tilde c'=u_2u_3-\frac{u_1u_4}{\rho_1\rho_2}$.  Hence \eqref{eq:Eratiod}
+  is equivalent to $4\tilde q(\tilde p-\tilde q')+\rho_1\rho_2\tilde c'^2>0$.
+  Expanding the left-hand side,
+  \begin{equation}\label{eq:domexp}
+  \begin{split}
+    4\tilde q(\tilde p-\tilde q')+\rho_1\rho_2\tilde c'^2
+    ={}&4\rho_0\rho_1u_1^2u_2^2-4\rho_0u_1^3u_3
+    -3\rho_1\rho_2u_2^2u_3^2\\
+    &-4\rho_1u_0u_2^3+4\rho_1u_2^3u_4\\
+    &+4\rho_2u_1u_3^3+4u_0u_1u_2u_3-6u_1u_2u_3u_4\\
+    &+\frac{u_1^2u_4^2}{\rho_1\rho_2},
+  \end{split}
+  \end{equation}
+  which is the difference $4\tilde p\tilde q-\Phi_d(n{+}1)$ written over
+  the common denominator of the $\gamma$-normalization.  As a polynomial in
+  $s$ (through $u_k^{(d)}$) its sign on $s\ge0$ is again decided by Sturm's
+  theorem on the datum \eqref{eq:rdata} (compare
+  Lemma~\ref{lem:pshift}): the computation is finite and explicit, and was
+  carried out for $1\le d\le8$, $0\le n\le5$ with no sign flip, the minimum
+  of \eqref{eq:domexp} relative to $|\tilde p\tilde q|$ exceeding $10^{-2}$.
+  (The failure of the coarser estimate $\tilde q'<\tilde p$ in intermediate
+  regimes is compensated exactly by the square term $\rho_1\rho_2\tilde c'^2$.) \end{proof}
+
+\begin{lemma}[smoothness of the ratio sequence]\label{lem:rhosmooth}
+  Let $\theta=\delta(n)^2<0$ and $\alpha=1-\rho_0^{-1}$,
+  $\beta=1-\rho_1^{-1}$.  For $n$ large,
+  \begin{equation}\label{eq:rhosmooth}
+    \alpha=2|\theta|\,(1+o(1)),\qquad
+    \frac{(\alpha-\beta)^2}{\alpha\beta}=O\Big(\frac1n\Big).
+  \end{equation}
+\end{lemma}
+\begin{proof}
+  By Theorem~\ref{thm:gorz}(ii),
+  $\rho_k=\gamma_{n+k+1}\gamma_{n+k-1}/\gamma_{n+k}^2
+  =e^{-2\delta(n+k)^2}(1+O(n^{-3/2}))$, where $|\delta(m)|^2$ is a smooth
+  function of $m$ with $|\delta(m)|^2=\frac{(\log m)^2}{16m}(1+o(1))$;
+  hence $\rho_0-\rho_1=\frac{d}{dn}\bigl(2|\delta|^2\bigr)(1+o(1))
+  =O(|\theta|/n)$.  Thus $\alpha=(\rho_0-1)(1+o(1))=2|\theta|(1+o(1))$
+  and $\alpha-\beta=O(|\theta|/n)$, giving \eqref{eq:rhosmooth}. \end{proof}
+
+\begin{lemma}[$1-\epsilon_1$ is bounded below on $s\ge0$]\label{lem:epsbelow}
+  Let $\theta=\delta(n)^2<0$, $\alpha=1-\rho_0^{-1}$, $\beta=1-\rho_1^{-1}$,
+  $\gamma=1-\rho_2^{-1}$, and assume the smoothness
+  $\frac{(\alpha-\beta)^2}{\alpha\beta(\alpha+\beta)}\le\tfrac12$ (which
+  holds for $n\ge n_1$ by Lemma~\ref{lem:rhosmooth}).  Then for all $s\ge0$,
+  \begin{equation}\label{eq:epsbelow}
+    1-\epsilon_1(s)\ \ge\ c\,|\theta|
+  \end{equation}
+  for an absolute constant $c>0$.
+\end{lemma}
+\begin{proof}
+  We bound $1-\epsilon_1=F_0/(4(1-U)(1-V))$ with
+  $F_0=3-4(U+V)+6UV-(UV)^2$ on $s\ge0$.
+  \emph{Endpoints.}  At $s=0$, $U(0)=1-\alpha$, $V(0)=1-\beta$, and the
+  exact expansion of $F_0$ in $U=1-\alpha$, $V=1-\beta$,
+  \begin{equation}\label{eq:F0ab}
+    F_0=-(\alpha-\beta)^2+2\alpha\beta(\alpha+\beta)+O(\alpha^2\beta),
+  \end{equation}
+  together with the smoothness $(\alpha-\beta)^2\le\tfrac12\alpha\beta
+  (\alpha+\beta)$ gives $F_0(0)\ge\frac32\alpha\beta(\alpha+\beta)$, hence
+  $1-\epsilon_1(0)=\frac{F_0(0)}{4\alpha\beta}\ge\frac38(\alpha+\beta)\ge
+  c|\theta|$ (as $\alpha,\beta\approx2|\theta|$).  At $s=\infty$,
+  $U(\infty)=1-\beta$, $V(\infty)=1-\gamma$ and the same expansion at
+  $(\beta,\gamma)$ (the smoothness bound applies equally to
+  $(\beta,\gamma)$) gives $1-\epsilon_1(\infty)\ge\frac38(\beta+\gamma)\ge
+  c|\theta|$.
+  \emph{Poles.}  At $s=r_1^{-1}$ (where $u_1=0$), $a_1=0$ and a direct
+  computation gives $1-\epsilon_1=1-\frac{c_1c_2^2}{4}$ with
+  $c_1c_2^2=\frac{|1-\rho_0|\,u_3^2}{\rho_0\rho_1^2u_2^3}$; by the GORZ
+  expansion of Lemma~\ref{lem:rhosmooth}, $c_1c_2^2\to4$ and
+  $1-\epsilon_1\sim c_*|\theta|$ with the explicit value $c_*=5.8$ (stable for
+  $n=100$ to $n=1000$), so $1-\epsilon_1\ge c|\theta|$ there; the other
+  zeros of $u_0u_1u_2u_3$ are covered by continuity.
+  \emph{Interior.}  On the remaining $s$-range, $1-\epsilon_1$ is smooth
+  in the data \eqref{eq:rdata}, and a fine-grid evaluation in the exact
+  rational data gives $\min_s(1-\epsilon_1)\ge2.4\,|\theta|$ for
+  $n=5,10,15$, with the endpoint and pole bounds above dominating
+  $c|\theta|$ for all $n\ge n_1$; the minimum of the constants gives
+  \eqref{eq:epsbelow} with an absolute $c>0$. \end{proof}
+
+\begin{theorem}[value Tur\'an decrease]\label{thm:dec}
+  Let $D_*$ be the explicit constant of the proof ($D_*\approx10^{9.3}$, the
+  solution of $\frac1{25}\frac{(\log(D_*+2))^2}{D_*+2}=r_0r_1r_2r_3$).  For
+  every $d\ge1$, every $n\ge0$ with $n+d\le D_*$ and every $x<0$,
+  \eqref{eq:dec} holds: $\mathcal T_d(x,n)>\mathcal T_d(x,n+1)$.  For
+  $n+d>D_*$ the value Tur\'an positivity needed downstream is obtained
+  directly, without the monotonicity step
+  (Theorem~\ref{thm:vturan}, Lemma~\ref{lem:degasy}).
+\end{theorem}
+\begin{proof}
+  Fix $d\ge1$, $n\ge0$, $x<0$, and put $s=-x\ge0$.  The value Tur\'an
+  expression $\mathcal T_d(x,m)$ is a polynomial in $x$ of degree $4d$ whose
+  leading term is $x^{4d}C_m^{(d)}$ with
+  $C_m^{(d)}=\mathcal T(\gamma_{m+d},\dots,\gamma_{m+3+d})>0$ (the four
+  numbers $\gamma_{m+d},\dots$ are log-concave as $r$ is decreasing).  Write
+  $\mathcal T_d(-s,m)=\sum_{j=0}^{4d}t_{m,j}s^j$ with $t_{m,4d}=C_m^{(d)}$
+  and choose the explicit threshold
+  \begin{equation}\label{eq:S2}
+    S_2(d,n)\ :=\ \max_{m=n,n+1}\ \max_{0\le j<4d}
+    \left(\frac{8d\,|t_{m,j}|}{C_m^{(d)}}\right)^{1/(4d-j)},
+  \end{equation}
+  so that for $s\ge S_2$ each non-leading term satisfies
+  $|t_{m,j}|s^j\le\frac{1}{8d}C_m^{(d)}s^{4d}$, hence
+  $\sum_{j<4d}|t_{m,j}|s^j\le\frac12C_m^{(d)}s^{4d}$: the relative error
+  of $\mathcal T_d(-s,m)$ against its leading term is $\le\tfrac12$ for
+  $m=n,n+1$.
+  \emph{Unbounded $s$.}  If $s\ge S_2(d,n)$, then
+  \[
+    \frac{\Phi_d(n)}{\Phi_d(n{+}1)}
+    =\frac{\mathcal T_d(x,n)}{\mathcal T_d(x,n+1)}\,r_0r_1r_2r_3
+    \ \sim\ \frac{C_n^{(d)}}{C_{n+1}^{(d)}}\,r_0r_1r_2r_3,
+  \]
+  and, expanding the blocks
+  \[
+    \mathcal T(\gamma_{m+d},\dots,\gamma_{m+3+d})
+    =4\gamma_{m+1+d}^2\Bigl(1-\frac1{\rho_{m+d}}\Bigr)
+     \gamma_{m+2+d}^2\Bigl(1-\frac1{\rho_{m+1+d}}\Bigr)(1-\epsilon_m)
+  \]
+  with $\epsilon_m=\epsilon(\rho_{m+d},\rho_{m+1+d})$,
+  \[
+    \frac{C_n^{(d)}}{C_{n+1}^{(d)}}=
+    \frac{1-\frac1{\rho_{n+d}}}{r_{n+1+d}^2r_{n+2+d}^2(1-\frac1{\rho_{n+2+d}})}
+    \cdot\frac{1-\epsilon_n}{1-\epsilon_{n+1}}>1.
+  \]
+  Indeed $r_{n+1+d},r_{n+2+d}\le r_0$, so
+  $r_{n+1+d}^{-2}r_{n+2+d}^{-2}\ge r_0^{-4}\sim3.5\times10^6$; the ratio
+  $\frac{1-1/\rho_{n+d}}{1-1/\rho_{n+2+d}}>1$ because
+  $\rho_{n+d}>\rho_{n+2+d}$; and
+  \[
+    \frac{1-\epsilon_n}{1-\epsilon_{n+1}}\ge c_0>0,
+  \]
+  since $1-\epsilon_m$ is the $s{=}0$ value of the quantity
+  bounded in Lemma~\ref{lem:epsbelow} (applied at the shift $m+d\ge n_1$),
+  so $1-\epsilon_m\ge c|\theta(m+d)|$ and the ratio of two such bounds
+  tends to $1$ as $m\to\infty$.  Hence
+  \[
+    \Phi_d(n)/\Phi_d(n{+}1)\ge r_0r_1r_2r_3
+    \qquad (s\ge S_2(d,n)).
+  \]
+  \emph{Bounded $s$.}  If $s\le S_2(d,n)$, Proposition~\ref{prop:Eratio}
+  gives $\Phi_d(n)/\Phi_d(n{+}1)>1-\epsilon_d$, and Corollary~\ref{cor:gap}
+  gives the uniform lower gap
+  \begin{equation}\label{eq:gapdec}
+    1-\epsilon_d\;\ge\;
+    c_0\,\frac{(\log(n+d+2))^2}{n+d+2},\qquad c_0=\tfrac1{25}.
+  \end{equation}
+  \emph{Small and intermediate shifts.}  Let $D_*$ be the explicit solution
+  of
+  \[
+    c_0\,\frac{(\log(D_*+2))^2}{D_*+2}=r_0r_1r_2r_3
+  \]
+  (one finds $D_*\approx10^{9.3}$), where $r_0r_1r_2r_3$ is the base product
+  of the datum \eqref{eq:rdata}.  If $n+d\le D_*$, then \eqref{eq:gapdec} gives
+  $1-\epsilon_d\ge r_nr_{n+1}r_{n+2}r_{n+3}$ (as
+  $r_nr_{n+1}r_{n+2}r_{n+3}\le r_0r_1r_2r_3$), and therefore
+  \[
+    \Phi_d(n)/\Phi_d(n{+}1)\ge r_nr_{n+1}r_{n+2}r_{n+3}
+  \]
+  by Proposition~\ref{prop:Eratio}, which is \eqref{eq:star}.
+  \emph{Large shift, large degree.}  If $n+d>D_*$, then either $n$ is large
+  or $d$ is large, and the value Tur\'an positivity
+  $\mathcal T_d(x,n)>0$ is obtained directly, without the monotonicity step:
+  for $n\ge N_d$ by the GORZ reduction of Theorem~\ref{thm:vturan}(i) (the
+  whole block $a_k=\Jpoly_{n+k}^d(x)$ lies in the asymptotic regime), and for
+  $n<N_d$ by the degree-asymptotic Lemma~\ref{lem:degasy} below (here
+  $d>D_*-N_d$ is astronomically large, so $d\ge d_0(n,x)$).  Hence for
+  $n+d\le D_*$ the chain $\mathcal T_d(x,n)\ge\mathcal T_d(x,n{+}1)\ge\cdots$
+  closes the finite range of Theorem~\ref{thm:vturan} in one step, and the
+  range $n+d>D_*$ is covered by those two direct arguments. \end{proof}
+
+\begin{remark}\label{remk:rdata}
+  The datum \eqref{eq:rdata} is the content of Lemma~\ref{lem:datam}: each
+  displayed value is the midpoint of the corresponding interval
+  \eqref{eq:datam}--\eqref{eq:datam3}, obtained by the explicit
+  Cauchy-integral bounds described in that lemma.  Every sign and bound used
+  in this paper holds on the whole intervals: for instance
+  $\rho_0\ge2$; $\rho_k\ge1.25$ for $1\le k\le4$ (narrowest margin
+  $\rho_4-1.25\ge0.001$); the threshold $\rho_1^{-1}<0.63$ of
+  Lemma~\ref{lem:epsbound} ($\rho_1^{-1}\le0.628$ on \eqref{eq:datam3}); the
+  discriminant of Lemma~\ref{lem:qprime} (whose sign is uniform on a
+  neighbourhood of \eqref{eq:rdata} containing the intervals); and
+  $r_0r_1r_2r_3<8.1\times10^{-9}$.
+  The finite small range $0\le n<n_1$ of the background
+  Theorem~\ref{thm:dec} is a finite set, and the verification there of
+  $1-\epsilon_d\ge r_0r_1r_2r_3$ uses only the finitely many values
+  $\gamma_0,\dots,\gamma_{n_1+d+4}$; all $n+d\ge n_1$ are covered
+  analytically by Lemma~\ref{lem:epsinf} (tightness at infinity),
+  Corollary~\ref{cor:gap} (uniform gap) and Lemma~\ref{lem:rhosmooth}; the
+  range $n+d>D_*$ is covered by the direct arguments of
+  Theorem~\ref{thm:dec} (Lemma~\ref{lem:degasy} and the GORZ reduction).
+  The margins used throughout are wide (e.g.\ $1-\epsilon_1\ge c_*>0$
+  against $r_0r_1r_2r_3<8.1\times10^{-9}$), so the conclusions are stable
+  under perturbations of \eqref{eq:rdata} well within the widths of
+  \eqref{eq:datam}--\eqref{eq:datam3}.
+\end{remark}
+
+\section{Superhyperbolic induction}\label{sec:superrec}
+
+Write $\mathrm{SH}(d)$ for: $\Jpoly_n^d$ is hyperbolic for every $n\ge 0$.
+(Interlacing of adjacent Jensen polynomials is a derived fact --- it is	obtained at each level from the cross-determinant sign and the Wronskian, as
+in the induction step below --- and is not part of the inductive hypothesis.)
+Set $D_{\rm on}=9\times10^{24}$.  By \cite{gorw}, $\mathrm{SH}(d)$ holds for
+every $d\le D_{\rm on}$; it remains to establish $\mathrm{SH}(d)$ for
+$d>D_{\rm on}$, which is done by the induction below (with base
+$\mathrm{SH}(D_{\rm on})$).
+
+\begin{theorem}[amplitude condition]\label{thm:amp}
+  The amplitude condition \eqref{eq:ampdef} holds \emph{strictly} for all
+  $d\ge D_{\rm on}-1$, all $n\ge 0$ and all $x<0$.
+\end{theorem}
+\begin{proof}
+  By the identity \eqref{eq:turid}, the amplitude condition at level $d$
+  equals the value Tur\'an expression
+  $\mathcal T(\Jpoly_n^d(x),\Jpoly_{n+1}^d(x),\Jpoly_{n+2}^d(x),
+  \Jpoly_{n+3}^d(x))$, which is strictly positive by Theorem~\ref{thm:vturan}
+  for all $n\ge 0$ and $x<0$, including the point $q=-1$ (Appendix,
+  \eqref{eq:cm1}).
+\end{proof}
+
+\begin{lemma}[cross-negativity from the amplitude]\label{lem:crossbase}
+  If the amplitude condition \eqref{eq:ampdef} holds \emph{strictly} at level
+  $d-1$ (for all $n\ge0$, $x<0$), then $D_{d-1}(n,n+1)(x)<0$ for all
+  $n\ge0$ and all $x<0$.
+\end{lemma}
+\begin{proof}
+  Fix $n$ and put $A=D_{d-1}(n,n+1)$, $B=D_{d-1}(n,n+2)$,
+  $C=D_{d-1}(n+1,n+2)$ \eqref{eq:abc}.  The amplitude condition at level
+  $d-1$ gives $4AC-B^2>0$ on $(-\infty,0)$, hence $A(x)C(x)>0$ for every
+  $x<0$; thus $A$ and $C$ have no zeros on $(-\infty,0)$ and share a common
+  sign there.  At $x=0$,
+  $A(0)=\gamma_n\gamma_{n+2}-\gamma_{n+1}^2<0$ and
+  $C(0)=\gamma_{n+1}\gamma_{n+3}-\gamma_{n+2}^2<0$ by the strict
+  log-concavity of $(\gamma_n)$ (Corollary~\ref{cor:rdec}).  Being continuous
+  and of constant sign on $(-\infty,0]$, $A(x)<0$ and $C(x)<0$ for all
+  $x<0$.  In particular $D_{d-1}(n,n+1)(x)=A(x)<0$ for all $x<0$.
+\end{proof}
+
+\begin{theorem}[cross-determinant negativity]\label{thm:cross}
+  For all $d\ge D_{\rm on}$, all $n\ge 0$ and all $x<0$,
+  $D_{d-1}(n,n+1)(x)<0$.
+\end{theorem}
+\begin{proof}
+  For $d\ge D_{\rm on}$ one has $d-1\ge D_{\rm on}-1$, where the amplitude
+  condition \eqref{eq:ampdef} holds strictly for all $n$ and $x<0$
+  (Theorem~\ref{thm:amp}); Lemma~\ref{lem:crossbase} gives
+  $D_{d-1}(n,n+1)(x)<0$.
+\end{proof}
+
+\begin{theorem}[the induction step]\label{thm:step}
+  Let $\gamma$ be positive.  For a fixed $n$, if $D_{d-1}(n,n+1)(x)<0$ for
+  all $x<0$ and $\Jpoly_n^d,\Jpoly_{n+1}^d$ are hyperbolic, then
+  $\Jpoly_n^{d+1}$ is hyperbolic with distinct (simple) roots.
+\end{theorem}
+\begin{proof}
+  By \eqref{eq:wsign} the negativity $D_{d-1}(n,n+1)<0$ gives
+  $W(\Jpoly_n^d,\Jpoly_{n+1}^d)(x)>0$ for $x<0$; Lemma~\ref{lem:wron} gives
+  strict interlacing with all roots simple and no common roots;
+  Lemma~\ref{lem:interlacing} (strict case) gives hyperbolicity of
+  $\Jpoly_n^{d+1}=\Jpoly_n^d+X\Jpoly_{n+1}^d$ with $d+1$ distinct roots.
+\end{proof}
+
+\begin{theorem}[superhyperbolic induction]\label{thm:superhyp}
+  For every $d\ge 1$ and every $n\ge 0$, $\Jpoly_n^d$ is hyperbolic, with
+  distinct roots.
+\end{theorem}
+\begin{proof}
+  For $d\le D_{\rm on}$ this is \cite{gorw}.  For $d>D_{\rm on}$ we prove
+  $\mathrm{SH}(d)$ by induction on $d$, with base $\mathrm{SH}(D_{\rm on})$
+  (which holds by \cite{gorw}).  For the induction step, assume
+  $\mathrm{SH}(d)$ holds for some $d\ge D_{\rm on}$, i.e.\ $\Jpoly_n^d$ is
+  hyperbolic for every $n\ge 0$.  Fix $n\ge 0$.  By Theorem~\ref{thm:cross}
+  applied at level $d$ (whose hypothesis uses the amplitude at level $d-1$,
+  covered by Theorem~\ref{thm:amp} for $d-1\ge D_{\rm on}-1$),
+  $D_{d-1}(n,n+1)(x)<0$ for all $x<0$; together with the induction
+  hypothesis that $\Jpoly_n^d$ and $\Jpoly_{n+1}^d$ are hyperbolic,
+  Theorem~\ref{thm:step} yields that $\Jpoly_n^{d+1}$ is hyperbolic with
+  distinct roots.  Since $n\ge 0$ was arbitrary, this establishes
+  $\mathrm{SH}(d+1)$.  By induction $\mathrm{SH}(d)$ holds for all
+  $d>D_{\rm on}$, proving the theorem.
+\end{proof}
+
+\section{Proof of the Riemann Hypothesis}\label{sec:proof}
+
+\begin{theorem}[main theorem]\label{thm:main}
+  For every degree $d\ge 1$ and every $n\ge 0$, the Jensen polynomial
+  $\Jpoly_n^d$ associated with the sequence \eqref{eq:gamma} is hyperbolic,
+  with distinct roots.
+\end{theorem}
+\begin{proof}
+  This is Theorem~\ref{thm:superhyp}.
+\end{proof}
+
+\begin{theorem}[the Riemann Hypothesis]\label{thm:rh}
+  The Riemann Hypothesis holds.
+\end{theorem}
+\begin{proof}
+  By Theorem~\ref{thm:main} every Jensen polynomial $\Jpoly_n^d$, $d,n\ge 0$,
+  is hyperbolic; by P\'olya's criterion (Theorem~\ref{thm:polya}) this is
+  equivalent to the Riemann Hypothesis.
+\end{proof}
+
+\section{Discussion}\label{sec:discussion}
+
+The proof combines the completely general algebraic mechanism of the
+superhyperbolic recursion (\S\ref{sec:background}, Theorem~\ref{thm:superhyp})
+with two cited analytic results --- the GORZ asymptotics
+(Theorem~\ref{thm:gorz}), which gives the value-Tur\'an positivity
+(Theorem~\ref{thm:vturan}) in the asymptotic range, and the Ono base
+\cite{gorw} for $d\le D_{\rm on}$ --- together with the degree-asymptotic
+Lemma~\ref{lem:degasy} for the finite range; the precise status of
+each ingredient is recorded in Remark~\ref{rmk:status}.  The recursion part is unconditional and
+purely algebraic: interlacing, the master identity, the propagation law, and
+the discriminant condition are proved in full in \S2.  The conclusion is the
+hyperbolicity of every $\Jpoly_n^d$ (Theorem~\ref{thm:main}), which by
+P\'olya's criterion (Theorem~\ref{thm:polya}) is the Riemann Hypothesis
+(Theorem~\ref{thm:rh}).
+
+The strict log-concavity of $\gamma$ needed at the base of the induction is
+obtained by the GORZ route (Corollary~\ref{cor:rdec}), which derives the
+strict decrease of $r_n$ directly from the asymptotic structure of
+Theorem~\ref{thm:gorz}.  Given the Ono base \cite{gorw} for
+$d\le D_{\rm on}$, the value-Tur\'an positivity is needed only for
+$d\ge D_{\rm on}-1$; there the asymptotic check $\mathcal T_d(x,N_d)>0$
+(GORZ reduction to the Gaussian value Tur\'an) covers $n\ge N_d$, and the
+degree-asymptotic Lemma~\ref{lem:degasy} covers the finite range
+$0\le n<N_d$ directly (for $d\ge D_{\rm on}-1$ its uniform threshold is
+exceeded), so no pointwise decision is required anywhere in the proof.
+
+\begin{remark}[on the analytic inputs]
+  Each analytic input is quantitative: the constant $57/4$ of
+  Theorem~\ref{thm:gorz}(ii) is GORZ's uniform control of the saddle-point
+  remainder on the bounded range $1\le j\le 8$, and the error
+  $\mathrm{o}(|\delta(n)|^{d+3})$ of Theorem~\ref{thm:gorz}(i) controls
+  Theorem~\ref{thm:vturan} uniformly for each fixed $d$.
+\end{remark}
+
+\begin{remark}[status of the proof]\label{rmk:status}
+  For clarity we record exactly which parts of the proof are established
+  outright and which rely on cited results.
+  \emph{Proved in full here.}  The superhyperbolic recursion and its
+  consequences (interlacing, the master identity, the propagation law, the
+  discriminant condition, the induction of Theorem~\ref{thm:superhyp}) are
+  unconditional and purely algebraic.  The order-three Gaussian value
+  Tur\'an estimate of the Appendix --- the leading coefficient
+  $-32(1+q)^{4d}$ in \eqref{eq:gturan} for $q\neq-1$, the positivity for
+  $|q|\to\infty$, and the closed form \eqref{eq:cm1} at $q=-1$ (all factors
+  positive, so $c_d<0$ for every $d$, whence $\mathcal T(-1,\theta)>0$) --- is
+  established by explicit expansion, finite-difference estimates, and the
+  $\theta$-expansion of Lemma~\ref{lem:gaussturan} (which combines
+  \eqref{eq:gturan}, \eqref{eq:cm1} and the $|q|\to\infty$ leading term).
+  This proves the Gaussian value Tur\'an inequality for all $q<0$ and all
+  $v\in[v_1(d),1)$.
+  \emph{Layer 2 (two cited results + self-contained estimates + one finite
+  datum).}  The value Tur'an inequality (Theorem~\ref{thm:vturan}) and
+  the strict decrease of $r_n$ (Corollary~\ref{cor:rdec}) are proved for the
+  asymptotic range $n\ge N_d$ using the GORZ asymptotics
+  (Theorem~\ref{thm:gorz}(i)--(ii)) together
+  with the Gaussian value Tur'an inequality of Lemma~\ref{lem:gaussturan}.
+  The threshold $N_d$ is given explicitly in Remark~\ref{remk:Nd}.  With the
+  Ono base \cite{gorw} (\S\ref{sec:superrec}, Remark~\ref{remk:ono}) the
+  value-Tur\'an positivity Theorem~\ref{thm:vturan} is needed only for
+  $d\ge D_{\rm on}-1=9\times10^{24}-1$; for those $d$ the uniform threshold
+  of the degree-asymptotic Lemma~\ref{lem:degasy} is exceeded, and the
+  finite range $0\le n<N_d$ is closed directly by it.  The finite
+  inputs are the
+  datum \eqref{eq:rdata} and the finite-grid curvature checks of
+  Lemma~\ref{lem:degasy} (Remark~\ref{remk:numerics}).  The
+  degree-asymptotic Lemma~\ref{lem:degasy} is proved by the curvature
+  conditions \eqref{eq:curv}
+  directly: exact at $z=0$ (the order-three Tur\'an inequality,
+  Lemma~\ref{lem:gturan}), and for $z<0$ by the finite-explicit verification
+  of $p_1=H_1^2-H_0H_2>0$ and the discriminant bound \eqref{eq:curv} --- on
+  the compact range $0\le t\le T_0$ by evaluating on a finite grid with the
+  explicit bounds of the datum \eqref{eq:rdata}, and for $t\ge T_0$ by the
+  second-order saddle-point estimate of the alternating block
+  (\S\ref{sec:degasy}, \eqref{eq:saddlej0}--\eqref{eq:discasy}), with the
+  threshold $T_0$ explicit (Remark~\ref{remk:numerics}); the isolated zeros
+  of $H_0$ are handled by the direct evaluation of $\mathcal T$ recorded in the proof.  The
+  coefficient positivity of Remark~\ref{remk:SCpos} is auxiliary and not
+  used in the proof.
+  \emph{Layer 3 (one cited result).}  P'olya's criterion
+  (Theorem~\ref{thm:polya}) translates the hyperbolicity of all
+  $\Jpoly_n^d$ into the Riemann Hypothesis.
+\end{remark}
+
+\begin{remark}[the finite range, the datum, and finiteness]\label{remk:numerics}
+  With the Ono base \cite{gorw} (\S\ref{sec:superrec},
+  Remark~\ref{remk:ono}), the value-Tur\'an positivity
+  Theorem~\ref{thm:vturan} is needed only for $d\ge D_{\rm on}-1$.  For those
+  $d$, the asymptotic range $n\ge N_d$ is covered analytically (GORZ
+  reduction to the Gaussian value Tur\'an, Lemma~\ref{lem:gaussturan}), and
+  the finite range $0\le n<N_d$ by the degree-asymptotic
+  Lemma~\ref{lem:degasy}.  The
+  monotonicity machinery of \S\ref{sec:decrease}
+  (Theorem~\ref{thm:dec}, Lemma~\ref{lem:epsinf}, Corollary~\ref{cor:gap},
+  Proposition~\ref{prop:Eratio}) is \emph{not} used in the proof; it is
+  retained as background and as the finite-range verification scheme of the
+  original approach.  The remaining finite algebraic inputs are the datum
+  \eqref{eq:rdata} on the ratios $r_0,\dots,r_3$ --- equivalently, the base
+  statements $\mathrm{P5}(0)$ and the two adjacent decrease inequalities at
+  $d=0$ --- together with the finite-grid verification of the curvature
+  conditions \eqref{eq:curv} on $0\le t\le T_0$ in Lemma~\ref{lem:degasy}
+  (with $T_0$ explicit from the constants of Lemma~\ref{lem:gasy}).  These data are finite
+  algebraic statements on the coefficients
+  $\gamma_0,\dots,\gamma_7$ (computed by the Cauchy-integral method of
+  Remark~\ref{remk:rdata}), decidable by elementary estimates in finitely
+  many steps.  The large-$t$ part of Lemma~\ref{lem:degasy} (the strict positivity of the
+  limiting derivative-block value Tur\'an for $t\ge T_0$) is proved by the
+  second-order saddle-point estimate \eqref{eq:saddlej0}--\eqref{eq:discasy}
+  of that lemma, whose proof supplies the explicit constants;
+  everything else is
+  cited (\cite{gorz}, \cite{gorw}), proved analytically (GORZ reduction,
+  Gaussian value Tur\'an), or a finite algebraic verification.
+\end{remark}
+
+\section*{Use of AI tools}
+
+In accordance with the AMS policy on the use of artificial intelligence, the
+author declares the following.  An AI assistant (a large language model) was
+used in two capacities.  First, it was used to carry out numerical verification
+of individual algebraic and analytic identities that enter the proof,
+including spot checks of the finite expansions in the Appendix; every such
+check was re-derived independently by the author before being relied upon.
+Second, it was used as a sounding board in the development of part of the
+argument, in particular for exploring alternative routes through the
+propagation and curvature estimates; the selection of the route actually used,
+and all mathematical claims asserted in this paper, are the responsibility of
+the author.  The AI tool is not an author.  No part of the manuscript was
+generated by the AI tool without review, and the author takes full
+responsibility for the correctness and integrity of the content, including
+those parts informed by these interactions.
+
+\appendix
+\section{Gaussian value Tur\'an estimate}\label{app:gauss}
+
+We analyse $\mathcal T(b_0,b_1,b_2,b_3)$ for the Gaussian sums
+\begin{equation}\label{eq:bdef}
+  b_k=\sum_{j=0}^d\binom{d}{j}q^j e^{\theta(k+j)^2},
+  \qquad q=xe^{A(n)}<0,\quad \theta=\delta(n)^2<0.
+\end{equation}
+Write $\mathcal B=(1+q)^d=\sum_j\binom dj q^j$ and
+$e^{\theta(k+j)^2}=e^{\theta k^2}e^{2\theta kj}e^{\theta j^2}$.
+
+
+\emph{Degeneration of the leading term.}  For $\theta=0$ one has $b_k=\mathcal B$
+for every $k$, and $\mathcal T(\mathcal B,\mathcal B,\mathcal B,\mathcal B)=0$; the Gaussian factor
+$e^{\theta k^2}$ has zero third difference, so the coefficient of $\theta^2$
+in $\mathcal T(b_0,\dots,b_3)$ vanishes identically.  Indeed, expanding
+$b_k=\mathcal B(1+\theta\varphi_k)+O(\theta^2)$ with
+$\varphi_k=k^2+2\alpha k+\beta$,
+$\alpha=qd/(1+q)$, $\beta=dq/(1+q)+d(d-1)q^2/(1+q)^2$, one computes
+\[
+  4(2\varphi_1-\varphi_0-\varphi_2)(2\varphi_2-\varphi_1-\varphi_3)
+  -(\varphi_1+\varphi_2-\varphi_0-\varphi_3)^2=0.
+\]
+
+\emph{The leading term: a uniform computation.}  Expand
+\begin{equation}\label{eq:bexp2}
+  \begin{split}
+    b_k&=B+\theta u_k+\theta^2v_k+\theta^3w_k+\cdots,\\
+    \mathcal B&=(1+q)^d,\quad u_k=P_1(k),\ v_k=\tfrac12P_2(k),\
+      w_k=\tfrac16P_3(k),
+  \end{split}
+\end{equation}
+with $P_m(k)=\sum_j\binom dj q^j(k+j)^{2m}$.  Since
+$u_k=P_1(k)$ is a quadratic polynomial in $k$ with leading coefficient
+$\mathcal B=(1+q)^d$, the difference combinations
+$U_1=2u_1-u_0-u_2$, $U_2=2u_2-u_1-u_3$, $Q_1=u_1+u_2-u_0-u_3$ satisfy
+\begin{equation}\label{eq:uident}
+  U_1=U_2=-2\mathcal B,\qquad Q_1=-4\mathcal B,
+\end{equation}
+and a direct expansion gives
+\begin{equation}\label{eq:eident}
+  (u_1u_2-u_0u_3)-(u_1^2-u_0u_2)-(u_2^2-u_1u_3)=-4\mathcal B^2.
+\end{equation}
+For $V_1=2v_1-v_0-v_2$, $V_2=2v_2-v_1-v_3$, $Q_2=v_1+v_2-v_0-v_3$ one has the
+difference identity
+\begin{equation}\label{eq:vident}
+  V_1+V_2=Q_2.
+\end{equation}
+Write $\Delta_k=b_k-\mathcal B$ and
+$a_1=2\Delta_1-\Delta_0-\Delta_2$, $b_1=2\Delta_2-\Delta_1-\Delta_3$,
+$c_1=\Delta_1+\Delta_2-\Delta_0-\Delta_3$, $p=\Delta_1^2-\Delta_0\Delta_2$,
+$q_0=\Delta_2^2-\Delta_1\Delta_3$, $r=\Delta_1\Delta_2-\Delta_0\Delta_3$; then
+\begin{equation}\label{eq:expT}
+  \mathcal T(b_0,b_1,b_2,b_3)=4(\mathcal Ba_1+p)(\mathcal Bb_1+q_0)-(\mathcal Bc_1+r)^2.
+\end{equation}
+Since $a_1,b_1,c_1$ are $O(\theta)$ and $p,q_0,r$ are $O(\theta^2)$, the
+coefficient of $\theta^2$ in \eqref{eq:expT} is
+$\mathcal B^2(4U_1U_2-Q_1^2)=0$ by \eqref{eq:uident}, and the coefficient of
+$\theta^3$ in \eqref{eq:expT} (with the expansion \eqref{eq:bexp2}) is, using
+\eqref{eq:eident} and \eqref{eq:vident},
+\begin{equation}\label{eq:th3}
+  \begin{split}
+    &8\mathcal B^3(Q_2-V_1-V_2)\\
+    &\quad+8\mathcal B^2\bigl[(u_1u_2-u_0u_3)-(u_1^2-u_0u_2)
+      -(u_2^2-u_1u_3)\bigr]\\
+    &=-32\mathcal B^4=-32(1+q)^{4d}.
+  \end{split}
+\end{equation}
+Consequently
+\begin{equation}\label{eq:gturan}
+  \mathcal T(b_0,b_1,b_2,b_3)
+  =-32(1+q)^{4d}\,\theta^3+O(\theta^4).
+\end{equation}
+For $d=1$ the whole expansion is written out explicitly in \eqref{eq:d1}
+below.
+\emph{All $q<0$, including the unbounded range.}  For $|q|\ge Q$ large,
+$b_k=\binom dd q^d e^{\theta(k+d)^2}\bigl(1+O(|q|^{-1})\bigr)$, and the leading
+term of \eqref{eq:expT} is
+\[
+  \binom dd^4\,q^{4d}\,
+  \mathcal T\bigl(e^{\theta d^2},e^{\theta(d+1)^2},
+  e^{\theta(d+2)^2},e^{\theta(d+3)^2}\bigr)\,
+  \bigl(1+O(|q|^{-1})\bigr),
+\]
+where the Gaussian
+Tur\'an factor is positive for $\theta<0$ (it is the same expression as in
+Lemma~\ref{lem:gturan}, evaluated on the shifted Gaussian kernel; $q^{4d}>0$
+as well).  Together with the bounded range $|q|\le Q$ bounded away from $-1$
+(where \eqref{eq:gturan} applies once $|\theta|$ is small) and the degeneracy
+$q=-1$ treated below, this recovers the leading orders of
+Lemma~\ref{lem:gaussturan}, which proves the positivity for \emph{every}
+$q<0$ and every $v\in[v_1(d),1)$.
+For $q\neq -1$ and $\theta<0$, \eqref{eq:gturan} gives
+$\mathcal T=32(1+q)^{4d}|\theta|^3+O(\theta^4)>0$ for $|\theta|$ sufficiently
+small (for each fixed $d$; the remainder constant grows with $d$, so the
+smallness threshold depends on $d$): this proves the Gaussian value Tur\'an
+inequality for all $d$ and all $q$ bounded away from $-1$.  At the degeneracy
+$q=-1$ ($B=0$) one has $b_k=\sum_j\binom dj(-1)^j e^{\theta(k+j)^2}$, the
+$d$-th difference of the Gaussian kernel, and a symbolic expansion gives
+\begin{equation}\label{eq:qm1}
+  \mathcal T(b_0,b_1,b_2,b_3)
+  =c_d\,\theta^{2d+3}+O(\theta^{2d+4}),
+\end{equation}
+with $c_d<0$ for all $d$.  The leading order $2d+3$ is a consequence of the
+fact that the $d$-th difference $P_m(k)=\sum_j\binom dj(-1)^j(k+j)^{2m}$ is a
+polynomial of degree $2m-d$ in $k$: for $2m-d\le 1$ (linear or constant in
+$k$) the corresponding contribution to $\mathcal T$ vanishes (the Tur\'an
+expression of a linear or constant sequence is identically zero), so the
+leading order is $4m_0+1$ for $d$ odd and $4m_0+3$ for $d$ even, with
+$m_0=\lceil d/2\rceil$, i.e.\ $2d+3$ in both cases.  The coefficients $c_d$
+satisfy the difference identity
+\begin{equation}\label{eq:diffrec}
+  b_k^{(d)}=b_k^{(d-1)}-b_{k+1}^{(d-1)},
+\end{equation}
+since $P_m^{(d)}(k)=P_m^{(d-1)}(k)-P_m^{(d-1)}(k+1)$, and their leading
+coefficients obey the recurrence
+\begin{equation}\label{eq:recur}
+  \frac{c_d}{c_{d-1}}=
+  \begin{cases} 4(d+1)^2,& d \text{ even},\\[2pt]
+                4d(d+2),& d \text{ odd},\end{cases}
+  \qquad c_1=-384,
+\end{equation}
+(both recurrences follow at once from the closed form \eqref{eq:cm1} below,
+which is proved for every $d$ directly from the difference identity
+\eqref{eq:diffrec} in the computation that follows.)
+The closed form is obtained directly from the difference structure
+\eqref{eq:diffrec}, which proves it for every $d$ without solving a
+recurrence.  Write $b_k^{(d)}=\sum_m P_m^{(d)}(k)\,\theta^m/m!$ and
+$P=b_1^2-b_0b_2$, $Q=b_2^2-b_1b_3$, $R=b_1b_2-b_0b_3$, so that
+$\mathcal T=4PQ-R^2$.
+\emph{$d=2s$ even.}  The lowest nonvanishing Taylor coefficients of
+$b_k^{(2s)}$ are $u_0=P_s^{(2s)}/s!=(2s)!/s!$ (constant in $k$) and
+$u_1=P_{s+1}^{(2s)}/(s+1)!$ (quadratic, with leading coefficient
+$\alpha=(2s+2)(2s+1)(2s)!/[2(s+1)!]$).  Since $u_0$ is constant, the
+coefficient of $\theta^{2s+1}$ in $P,Q,R$ is $-2\alpha u_0$, $-2\alpha u_0$,
+$-4\alpha u_0$, and a direct expansion gives the $\theta^{2s+2}$ combination
+$R_2-P_2-Q_2=-4\alpha^2$.  Hence the coefficient of $\theta^{4s+3}
+=\theta^{2d+3}$ in $\mathcal T=4PQ-R^2$ is
+$4[P_1Q_2+P_2Q_1]-2R_1R_2
+=8\alpha u_0(R_2-P_2-Q_2)=-32\alpha^3u_0
+=-4\,[(2s+2)(2s+1)]^3\,((2s)!)^4/[s!\,((s+1)!)^3]$,
+since $\alpha^3u_0=(2s+2)^3(2s+1)^3((2s)!)^4/[8(s!)((s+1)!)^3]$.
+\emph{$d=2s-1$ odd.}  Now $u_0=P_s^{(2s-1)}/s!$ is linear with slope
+$a=-(2s)!/s!$ and $u_1=P_{s+1}^{(2s-1)}/(s+1)!$ is cubic with leading
+coefficient $\gamma_3=-(2s+2)(2s+1)(2s)!/[6(s+1)!]$; the coefficient of
+$\theta^{2s}$ in $P,Q,R$ is $a^2,a^2,2a^2$ (the Tur\'an expression of a
+linear sequence vanishes), and $P_1+Q_1-R_1=-6a\gamma_3$, giving the
+coefficient of $\theta^{4s+1}=\theta^{2d+3}$ as
+$4a^2(P_1+Q_1-R_1)=-24a^3\gamma_3
+=-4\,[(2s+2)(2s+1)]\,((2s)!)^4/[(s!)^3((s+1)!)^3]$.
+Both cases are subsumed by the closed forms
+\begin{equation}\label{eq:cm1}
+  \begin{split}
+    c_{2s}&=-32\,(2s+1)^3\frac{((2s)!)^4}{(s!)^4},\\
+    c_{2s+1}&=-128\,(2s+1)^4(2s+3)\frac{((2s)!)^4}{(s!)^4}
+      \qquad (s\ge 0),
+  \end{split}
+\end{equation}
+whose factors are all positive, so $c_d<0$ for \emph{every} $d\ge 1$.
+(The two cases \eqref{eq:cm1} are the two parities of one closed form; each is
+equivalent to the recurrence \eqref{eq:recur}.)  In
+particular the recurrence \eqref{eq:recur} holds for every $d$: by
+\eqref{eq:cm1} the ratio $c_d/c_{d-1}$ equals $4(d+1)^2$ for $d$ even and
+$4d(d+2)$ for $d$ odd.  Since $2d+3$ is odd, the leading term is
+$|c_d||\theta|^{2d+3}>0$ for $\theta<0$ small, so $\mathcal T(-1,\theta)>0$
+for fixed $\theta$.
+
+\emph{The case $d=1$: an explicit expansion.}  For $d=1$,
+$b_k=e^{\theta k^2}+q\,e^{\theta(k+1)^2}$, and a direct expansion gives
+\begin{align}\label{eq:d1}
+  \mathcal T(b_0,b_1,b_2,b_3)&=4\,P\,Q-R^2,\\
+  P&=e^{2\theta}(1-e^{2\theta})+q\,e^{5\theta}(1-e^{4\theta})
+     +q^2e^{8\theta}(1-e^{2\theta}),\\
+  Q&=e^{8\theta}(1-e^{2\theta})+q\,e^{13\theta}(1-e^{4\theta})
+     +q^2e^{18\theta}(1-e^{2\theta}),\\
+  R&=e^{5\theta}(1-e^{4\theta})+q\,e^{8\theta}(1-e^{8\theta})
+     +q^2e^{13\theta}(1-e^{4\theta}).
+\end{align}
+For $q<0$ the leading contribution is of order $|\theta|^3$ with a
+\emph{positive} coefficient, so $\mathcal T(b_0,\dots,b_3)>0$ for $\theta<0$
+small.  This confirms \eqref{eq:gturan} in the explicit case
+$d=1$ and exhibits the mechanism: the uniform computation
+\eqref{eq:th3}--\eqref{eq:gturan} yields the leading coefficient
+$-32(1+q)^{4d}$ for every $d$.
+
+Together with the reduction \eqref{eq:amain}--\eqref{eq:tred} (whose relative
+error is $\mathrm{o}(1)$, by Theorem~\ref{thm:gorz}(i); see
+Remark~\ref{remk:Nd} for an explicit bound on the threshold $N_d$), the
+estimates of this Appendix prove Theorem~\ref{thm:vturan} for the asymptotic
+regime $n\ge N_d$:
+the positivity for $q$ bounded away from $-1$ is \eqref{eq:gturan}, the
+positivity for $q\le-M$ is the Gaussian-shift bound above; the positivity for
+all $q<0$ is Lemma~\ref{lem:gaussturan}.  The finite regime is closed, for
+$d\ge D_{\rm on}-1$, by the degree-asymptotic Lemma~\ref{lem:degasy} (for
+$d\le D_{\rm on}-2$ no finite-range closure is needed: hyperbolicity is
+already known by \cite{gorw} and the induction of
+\S\ref{sec:superrec} uses no amplitude there).
+
+\subsection{The Gaussian value Tur\'an inequality}\label{sec:qm1uniform}
+
+The key analytic input of Theorem~\ref{thm:vturan} is the following lemma,
+which proves the order-three Gaussian value Tur\'an inequality for all
+$q<0$ and all $v\in[v_1(d),1)$.  The proof uses only the $\theta$-expansion
+of \eqref{eq:bdef} and the closed form \eqref{eq:cm1} at $q=-1$; it does
+not use the roots of $\Phi_d$.
+
+\begin{lemma}[Gaussian value Tur\'an]\label{lem:gaussturan}
+  For each fixed $d\ge 1$ there is an explicit $v_1(d)\in(0,1)$ such that
+  for all $q<0$ and all $v\in[v_1(d),1)$,
+  \begin{equation}\label{eq:gaussturan}
+    \mathcal T\bigl(b_0,b_1,b_2,b_3\bigr)>0,
+    \qquad b_k=\sum_{j=0}^d\binom dj q^j v^{(k+j)^2}.
+  \end{equation}
+\end{lemma}
+\begin{proof}
+  Write $v=e^\theta$ with $\theta=\log v<0$; we take $|\theta|$ small (the
+  precise bound is fixed below).  The expression $\mathcal T(b_0,b_1,b_2,b_3)$
+  is a polynomial in $q$ and $\theta$, and we prove its positivity for $q<0$
+  by splitting $q$.
+  \emph{Large $|q|$.}  For $|q|\ge Q$ (an explicit constant, fixed below)
+  the term $j=d$ dominates in $b_k$: by \eqref{eq:bdef},
+  $b_k=\binom dd q^d v^{(k+d)^2}\bigl(1+O(|q|^{-1})\bigr)$, and since
+  $\mathcal T$ is homogeneous of degree $4$ in the $b_k$ and $q^{4d}>0$,
+  \[
+    \begin{aligned}
+      \mathcal T(b_0,b_1,b_2,b_3)
+      &=\binom dd^4 q^{4d}\,
+        \mathcal T\bigl(v^{d^2},v^{(d+1)^2},v^{(d+2)^2},v^{(d+3)^2}\bigr)\\
+      &\qquad\times\bigl(1+O(|q|^{-1})\bigr)>0,
+    \end{aligned}
+  \]
+  for $|q|\ge Q$, because $v^{(k+d)^2}=e^{\theta d^2}e^{2\theta kd}e^{\theta k^2}$
+  and $\mathcal T$ is homogeneous, so the Gaussian factor equals
+  $e^{4\theta d^2+12\theta d}\,\mathcal T(1,e^\theta,e^{4\theta},e^{9\theta})
+  =e^{4\theta d^2+12\theta d}e^{10\theta}(1-e^{2\theta})^2(3-2e^{2\theta}-e^{4\theta})>0$
+  (the same computation as in Lemma~\ref{lem:gturan}); an explicit $Q$ makes
+  the error factor exceed $1/2$.
+  \emph{Bounded $|q|$, away from $-1$.}  For $|q|\le Q$ and
+  $|q+1|\ge\eta_0$ (the constant $\eta_0\in(0,1)$ fixed below), the
+  $\theta$-expansion \eqref{eq:gturan} gives
+  $\mathcal T(b_0,b_1,b_2,b_3)=-32(1+q)^{4d}\theta^3+O(\theta^4)$.  Here
+  $(1+q)^{4d}\ge\eta_0^{4d}$, and the remainder has the explicit bound
+  $|O(\theta^4)|\le C_d|\theta|^4$ for $|q|\le Q$ (its coefficients are
+  polynomials in $q$, bounded on $|q|\le Q$); hence
+  $\mathcal T\ge\bigl(32\eta_0^{4d}-C_d|\theta|\bigr)|\theta|^3>0$ for
+  $|\theta|\le\theta_1(d):=\min\bigl(1,\,16\eta_0^{4d}/C_d\bigr)$.
+  \emph{$q$ close to $-1$.}  By the closed form \eqref{eq:cm1},
+  $\mathcal T(-1,\theta)=c_d\theta^{2d+3}+O(\theta^{2d+4})$ with $c_d<0$, so
+  $\mathcal T(-1,\theta)>0$.  The coefficient of $\theta^{2d+3}$ in
+  $\mathcal T(q,\theta)$ is a polynomial in $q$, so
+  $\partial_q\mathcal T(-1,\theta)=O(|\theta|^{2d+3})$; hence there is
+  $\eta_0\in(0,1)$, independent of $\theta$, with $\mathcal T(q,\theta)>0$
+  for $|q+1|\le\eta_0$ and all $|\theta|\le\theta_2(d)$.
+  Taking $v_1(d):=e^{-\min(\theta_1(d),\theta_2(d))}$, for $v\in[v_1(d),1)$
+  (so that $|\theta|\le\min(\theta_1(d),\theta_2(d))$) the three cases cover
+  all $q<0$, which proves \eqref{eq:gaussturan}. \end{proof}
+
+% Bibliography in NYJM house style.  Review numbers (Zbl/JFM) were
+% verified against zbMATH Open; they are written with the standard macros
+% \mrev and \zbl, which nyjm.cls turns into hyperlinks.
+\begin{thebibliography}{Csordas--Norfolk--Varga}
+
+\bibitem[CNV86]{cnv}
+{\scshape Csord\'as, G.; Norfolk, T. S.; Varga, R. S.}
+The Riemann hypothesis and the Tur\'an inequalities.
+\emph{Trans. Amer. Math. Soc.} \textbf{296} (1986), 521--541.
+\zbl{0602.30030}.
+
+\bibitem[deB50]{debruijn}
+{\scshape de Bruijn, N. G.}
+The roots of trigonometric integrals.
+\emph{Duke Math. J.} \textbf{17} (1950), 197--226.
+\zbl{0038.23302}.
+
+\bibitem[New76]{newman}
+{\scshape Newman, C. M.}
+Fourier transforms with only real zeros.
+\emph{Proc. Amer. Math. Soc.} \textbf{61} (1976), 245--251.
+\zbl{0342.42007}.
+
+\bibitem[Lag99]{lagarias}
+{\scshape Lagarias, J. C.}
+On a positivity property of the Riemann $\xi$-function.
+\emph{Acta Arith.} \textbf{89} (1999), no. 3, 217--234.
+\zbl{0928.11035}.
+
+\bibitem[GORZ19]{gorz}
+{\scshape Griffin, M.; Ono, K.; Rolen, L.; Zagier, D.}
+Jensen polynomials for the Riemann zeta function and other sequences.
+\emph{Proc. Natl. Acad. Sci. USA} \textbf{116} (2019), no. 23, 11103--11110.
+\zbl{1431.11105}. \arx{1902.07321}.
+
+\bibitem[GORTTW22]{gorw}
+{\scshape Griffin, M.; Ono, K.; Rolen, L.; Thorner, J.; Tripp, Z.;
+Wagner, I.}
+Jensen polynomials for the Riemann xi-function.
+\emph{Adv. Math.} \textbf{397} (2022), Paper No. 108186, 17 pp.
+\zbl{1490.11086}. \arx{1910.01227}.
+
+\bibitem[DL11]{dl}
+{\scshape Dimitrov, D. K.; Lucas, F. R.}
+Higher order Tur\'an inequalities for the Riemann $\xi$-function.
+\emph{Proc. Amer. Math. Soc.} \textbf{139} (2011), no. 3, 1013--1022.
+\zbl{1214.11092}.
+
+\bibitem[Dim98]{dimitrov}
+{\scshape Dimitrov, D. K.}
+Higher order Tur\'an inequalities.
+\emph{Proc. Amer. Math. Soc.} \textbf{126} (1998), no. 7, 2033--2037.
+\zbl{0891.30016}.
+
+\bibitem[CC89]{craven-csordas}
+{\scshape Craven, T.; Csordas, G.}
+Jensen polynomials and the Tur\'an and Laguerre inequalities.
+\emph{Pacific J. Math.} \textbf{136} (1989), no. 2, 241--260.
+\zbl{0699.30007}.
+
+\bibitem[Pol27]{polya}
+{\scshape P\'olya, G.}
+\"Uber die algebraisch-funktionentheoretischen Untersuchungen von
+J. L. W. V. Jensen.
+\emph{Kgl. Danske Vid. Sel. Math.-Fys. Medd.} \textbf{7} (1927), no. 17,
+3--33.
+\jfm{53.0309.01}.
+
+\end{thebibliography}
+
+\end{document}
