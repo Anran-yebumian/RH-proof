@@ -1,0 +1,1 @@
+The Jensen polynomials of the Riemann zeta function are hyperbolic for all shifts and degrees; by Pólya's criterion this proves the Riemann Hypothesis. The proof is an unconditional superhyperbolic recursion driven by an order-three value Turán inequality proved by GORZ asymptotics and a degree-asymptotic lemma.
